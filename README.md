@@ -1,6 +1,9 @@
 Full name: Vikani Hetvi Sanjaybhai
+
 Email: vikanihetvi@gmail.com
+
 Video:  
+
 Run: python checker.py "E:\Hetvi-Vikani"
 
 # Ridgeline Weather Data Checker
