@@ -1,0 +1,2926 @@
+The extracted data pack is in Hetvi-Vikani folder .
+
+Please inspect the assignment brief and the pack’s README, station list, and maintenance notes first. Tell me what files are there, how the data is organized, and what the submission needs. Don’t edit or generate anything yet. If something is unclear, point it out instead of guessing.
+
+I inspected the active workspace (e:\Hetvi-VikaniAERON_SYSTEM). Nothing has been edited or generated.
+
+1. Files Present
+
+The workspace contains the following files and folders:
+
+
+  
+README.md — Description of the Ridgeline Schools Weather Network: 6-week data pack, file layout, CSV column definitions, and source/license notes.
+
+  
+stations.csv — Station metadata table (9 lines: header + 8 stations).
+
+  
+maintenance_log.md — Volunteer maintenance notes copied from a shared notebook (12 dated entries from 2025-03-02 to 2025-04-09).
+
+  
+data/ — 8 per-station CSV files:
+  
+  
+
+  
+S01.csv through S08.csv (~284–293 KB each)
+
+  
+
+  
+gps/ — 8 per-station NMEA log files:
+  
+  
+
+  
+S01.nmea through S08.nmea (~98–102 KB each)
+
+  
+
+  
+2. How the Data Is Organized
+
+  
+Station metadata (stations.csv): One row per station (S01–S08), with columns:
+  
+  
+
+  
+station_id, name, lat, lon (decimal degrees from the install sheet), elevation_m, installed (date), and logger_interval_min (10 for all 8 stations).
+
+  
+
+  
+Weather logger records (data/Sxx.csv): One file per station, logged at 10-minute intervals using the logger clock (intended to be UTC; timestamp_utc marks the end of the 10-minute interval in YYYY-MM-DD HH:MM format). Columns:
+  
+  
+
+  
+timestamp_utc, temp_c (°C, passive radiation shield), rh_pct (%), pressure_hpa (hPa, station pressure), wind_kmh (km/h, 10-min mean), wind_dir_deg (degrees, direction wind blows from), rain_mm (mm, 0.2 mm tipping bucket), ghi_wm2 (W/m²).
+
+  
+For reference, S01.csv starts at 2025-03-01 00:00 and has 6,049 lines (header + 6,048 rows, i.e., 42 days at 10-minute intervals).
+
+  
+
+  
+GPS receiver logs (gps/Sxx.nmea): One file per station with lines formatted as <logger timestamp>,<NMEA sentence>, recorded roughly once per hour using NMEA 0183 $GPRMC and $GPGGA sentences (as seen in S01.nmea).
+
+  
+Maintenance notes (maintenance_log.md): Chronological volunteer notes mentioning real-world events that likely affect the data (e.g., snow clearing, spider webs on a radiation shield, repainted fence/post near a shield, a sensor stuck at 100% RH, a mobile SIM outage, an uncalibrated pressure board swap, a battery swap/reboot, a different-brand anemometer replacement, a clogged rain gauge funnel, and duplicate day display on the website).
+
+  
+3. What Is Unclear / Missing (Submission Requirements)
+
+  
+No assignment brief is present in this folder. README.md only documents the dataset and states "Use this pack only for this assignment", without specifying any questions, tasks, deliverable formats, or submission requirements.
+
+  
+Folder path discrepancy: You mentioned the extracted data pack is in the Hetvi-Vikani folder, while the active workspace is e:\Hetvi-VikaniAERON_SYSTEM (which directly holds the extracted data pack files). If the assignment brief is located in a separate Hetvi-Vikani folder or outside this workspace, I do not have access to it.
+
+  
+
+Please share or add the assignment brief so we can see exactly what the submission requires before doing any analysis or generating outputs.
+
+Based on the brief and the pack, help me make a practical plan for checking the data. I want to look for issues that would change whether data should be excluded, corrected, or kept, and issues that might affect which station needs a visit.
+
+For each check you suggest, explain what evidence in these files could support it, and what could make it a false alarm. Please distinguish confirmed observations from things we still need to investigate.
+
+Because there is no separate assignment-brief document in e:\Hetvi-VikaniAERON_SYSTEM, this plan is based on README.md, stations.csv, maintenance_log.md, and your goals: deciding what data to keep, correct, or exclude, and which stations need a field visit.
+
+Part 1: Confirmed Observations (Already Seen in the Files)
+
+From the files inspected so far (before running full checks across all 8 stations):
+
+
+  
+Dataset structure: 8 stations (S01–S08) spanning elevations 1437 m (S08) to 2913 m (S01), all configured for a 10-minute logging interval in stations.csv.
+
+  
+Important definitions in README.md:
+  
+  
+
+  
+Coordinates in stations.csv come "from the install sheet".
+
+  
+timestamp_utc is written by the logger clock ("meant to be UTC"), marking the end of each 10-minute interval.
+
+  
+pressure_hpa is station pressure (not sea-level pressure); rain_mm uses a 0.2 mm tipping bucket; temp_c is inside a passive radiation shield.
+
+  
+gps/Sxx.nmea records <logger timestamp>,<NMEA sentence> roughly hourly ($GPRMC and $GPGGA).
+
+  
+
+  
+Spot-check of S01: S01.csv has 6,049 lines (header + 6,048 rows starting 2025-03-01 00:00, i.e., 42 days at 10-minute intervals). S01.nmea shows logger timestamps within 0–2 s of $GPRMC UTC time and $GPGGA elevations around 2910.6 m and 2907.7 m (vs. 2913 m in stations.csv).
+
+  
+File-size differences: S08.csv (284,078 bytes) and S08.nmea (97,765 bytes) are smaller than the other stations (~287–293 KB and ~101–102 KB), while S01.csv (293,143 bytes) is slightly larger—something we still need to investigate.
+
+  
+Reported maintenance events in maintenance_log.md:
+  
+  
+
+  
+2025-03-02 S01: Snow cleared off solar panel.
+
+  
+2025-03-06 S03: Spider webs brushed off radiation shield.
+
+  
+2025-03-10 S05: "humidity says 100 all week when it's sunny" — noted as "ask someone", with no follow-up repair logged.
+
+  
+2025-03-15 S04: Fence and shield post repainted white.
+
+  
+2025-03-17 S08: Website data outage since previous morning; SIM topped up, came back in evening.
+
+  
+2025-03-21 S02: Teacher thought pressure looked "a bit off"; pressure board swapped ~11 am with uncalibrated spare.
+
+  
+2025-03-24 S06: Battery flat after cloudy week; battery swapped, logger rebooted, volunteer left it because "the clock showed the right time on the screen".
+
+  
+2025-03-26 S07: Old anemometer cups cracked; replaced with a different brand from spares box.
+
+  
+2025-03-31 S01: Snowed in, couldn't visit; "Data still coming in."
+
+  
+2025-04-02 S04: Rain gauge funnel full of leaves and bird nest; cleaned out around 10.
+
+  
+2025-04-05 S08: "Website showed the same day twice? Ignored, probably the website."
+
+  
+2025-04-09 S03: Routine check, all good.
+
+  
+
+  
+Part 2: Practical Data-Checking Plan (Things Still to Investigate)
+
+Run these checks in order—timing and metadata first, because clock or location errors distort every cross-station comparison that follows.
+
+1. Timestamp Completeness, Duplicates, and Clock / Timezone Accuracy
+
+  
+What to check:
+  
+  
+
+  
+In data/S01.csv–data/S08.csv: check total row counts, missing 10-minute steps, out-of-order rows, and duplicate timestamp_utc entries (especially S08 around 2025-03-17 and 2025-04-05, and S06 around 2025-03-24).
+
+  
+In gps/S01.nmea–gps/S08.nmea: compare the logger timestamp against $GPRMC UTC time and DDMMYY date across the entire 6 weeks, and check solar noon timing in ghi_wm2 (at ~105°W, solar noon should be near 19:00 UTC).
+
+  
+
+  
+Evidence supporting a real issue:
+  
+  
+
+  
+Repeated timestamps or duplicated day blocks in S08.csv (2025-04-05), or missing intervals during S06's flat battery (2025-03-24) or S08's outage (2025-03-17).
+
+  
+A step offset (e.g., 6 h or 7 h if S06's screen showed local Mountain Daylight/Standard Time after reboot, or 1 h DST shift) or steady clock drift between logger timestamps and $GPRMC UTC, corroborated by shifted ghi_wm2 curves.
+
+  
+
+  
+What could make it a false alarm:
+  
+  
+
+  
+1–2 s difference between logger timestamp and $GPRMC (normal logging latency, already seen in S01.nmea).
+
+  
+S08 (2025-03-17, 2025-04-05) having clean, unique 10-minute rows in data/S08.csv if the logger buffered locally during the SIM outage and the duplicate day was purely a website rendering bug.
+
+  
+
+  
+Decision impact: Exact duplicates → exclude/deduplicate; deterministic clock/timezone shift verified by GPS → correct; ongoing clock/GPS failure → visit.
+
+  
+2. Station Coordinates and Elevation (stations.csv vs. GPS & Pressure)
+
+  
+What to check:
+  
+  
+
+  
+Parse valid $GPRMC / $GPGGA fixes (status A, fix quality >= 1, low HDOP) from gps/S01.nmea–gps/S08.nmea and compare median lat/lon/altitude against stations.csv.
+
+  
+Cross-check each station's mean pressure_hpa against elevation_m.
+
+  
+
+  
+Evidence supporting a real issue:
+  
+  
+
+  
+Horizontal mismatch > tens/hundreds of meters (e.g., swapped coordinates, wrong digit/sign on the install sheet) or elevation mismatch of ~50 m+ backed by both $GPGGA altitude and the station's baseline pressure_hpa.
+
+  
+
+  
+What could make it a false alarm:
+  
+  
+
+  
+Small GPS scatter (a few meters horizontally, ~5–30 m vertically—like S01.nmea's 2907.7–2910.6 m vs. 2913 m).
+
+  
+Pressure mismatch caused by an uncalibrated barometer (e.g., S02) while GPS altitude matches stations.csv.
+
+  
+
+  
+Decision impact: Wrong install-sheet metadata → correct metadata (data itself can be kept).
+
+  
+3. Barometric Pressure Offsets and Step Jumps (pressure_hpa)
+
+  
+What to check:
+  
+  
+
+  
+Compute pairwise pressure differences (station_i - station_j) across all 8 stations over time, specifically inspecting S02 before and after 2025-03-21 (checking both 11:00 local and 11:00 UTC).
+
+  
+
+  
+Evidence supporting a real issue:
+  
+  
+
+  
+A sharp step jump in S02's pressure offset relative to neighboring stations (S03, S04, S05) on 2025-03-21, or a constant offset relative to its elevation's expected pressure while synoptic fluctuations track neighbors cleanly.
+
+  
+
+  
+What could make it a false alarm:
+  
+  
+
+  
+Before 2025-03-21, S02's reading (~830–840 hPa at 1623 m) only looked "a bit off" because the teacher compared station pressure to sea-level-reduced weather reports—meaning pre-swap data could be valid and only post-swap data has an offset.
+
+  
+Real elevation/frontal pressure differences between S01 (2913 m) and valley stations during storms.
+
+  
+
+  
+Decision impact: Stable, well-characterized constant offset → correct (or exclude if unstable/drifting); uncalibrated spare still installed → visit to calibrate.
+
+  
+4. Relative Humidity Stuck / Saturation (rh_pct)
+
+  
+What to check:
+  
+  
+
+  
+Scan all stations for rh_pct out of [0, 100], prolonged flatlines (rh_pct == 100.0 or constant values), and daytime RH behavior on clear, warm afternoons (ghi_wm2 high, temp_c rising), focusing on S05 before and after 2025-03-10.
+
+  
+
+  
+Evidence supporting a real issue:
+  
+  
+
+  
+S05 stays pinned at 100.0% (or fails to drop) during sunny, dry afternoons when S05's temp_c shows normal daytime warming and nearby stations (S04, S06) drop to low RH.
+
+  
+
+  
+What could make it a false alarm:
+  
+  
+
+  
+Real 100% RH during overnight cooling, fog, or multi-day storms when nearby stations are also near saturation.
+
+  
+
+  
+Decision impact: Stuck sensor readings → exclude rh_pct for the affected period (cannot be reliably back-corrected); if still stuck at the end of the 6 weeks → urgent visit to replace/service sensor.
+
+  
+5. Temperature, Radiation Shield, and Snow Effects (temp_c, ghi_wm2)
+
+  
+What to check:
+  
+  
+
+  
+Compare each station's temp_c and ghi_wm2 against elevation-adjusted neighbors under high-GHI / low-wind conditions:
+  
+  
+
+  
+S04 before/after 2025-03-15 (repainted white fence/post).
+
+  
+S03 before/after 2025-03-06 (spider webs brushed off shield).
+
+  
+S01 around 2025-03-02 and 2025-03-31 (snow events), plus all stations for nighttime ghi_wm2 != 0 or negative values.
+
+  
+
+  
+
+  
+Evidence supporting a real issue:
+  
+  
+
+  
+S04 showing a sudden daytime warm or cold bias shift starting 2025-03-15 under sunny/calm conditions (e.g., shield disturbed or louvers clogged by paint), or S03 showing excess daytime heating before 2025-03-06 that disappears after cleaning.
+
+  
+S01 showing dampened temp_c near 0 °C and depressed midday ghi_wm2 while neighbors are sunny (sensor/panel snow-covered).
+
+  
+
+  
+What could make it a false alarm:
+  
+  
+
+  
+Normal cold-air pooling in valleys (S03, S07, S08) vs. ridge/foothill stations (S01, S04), or localized cloud/mountain shading on ghi_wm2.
+
+  
+Repainting the post white at S04 or spider webs at S03 producing no detectable residual shift—in which case keep the data.
+
+  
+
+  
+Decision impact: Measurable shield obstruction or snow burial → exclude affected intervals (and visit if persistent at end of period).
+
+  
+6. Wind Speed and Direction (wind_kmh, wind_dir_deg)
+
+  
+What to check:
+  
+  
+
+  
+Check physical bounds (wind_kmh >= 0, 0 <= wind_dir_deg <= 360), prolonged zero/stuck wind speeds or directions (icing or seized bearings), and compare S07 vs. nearby S08/S03 before and after 2025-03-26 (different-brand anemometer installed).
+
+  
+
+  
+Evidence supporting a real issue:
+  
+  
+
+  
+Pre-2025-03-26 at S07: anomalously low or zero wind_kmh while S08/S03 are windy (cracked cups failing to spin reliably).
+
+  
+Post-2025-03-26 at S07: a sharp step change in the S07 / S08 wind-speed ratio (e.g., consistently ~0.7× or ~1.4×) caused by mismatched pulse-per-wind-speed calibration between brands.
+
+  
+
+  
+What could make it a false alarm:
+  
+  
+
+  
+Calm nocturnal periods occurring across neighboring plains/valley stations at the same time.
+
+  
+Persistent baseline site differences due to exposure (open plains vs. trees/buildings) that stay constant before and after 2025-03-26.
+
+  
+
+  
+Decision impact: Broken/stuck anemometer period → exclude; clean multiplicative calibration mismatch → correct (if ratio is tight and linear) or exclude, plus visit to fix logger calibration/replace with matched sensor.
+
+  
+7. Precipitation and Rain Gauge Clogging (rain_mm)
+
+  
+What to check:
+  
+  
+
+  
+Verify rain_mm is non-negative and in 0.2 mm multiples.
+
+  
+Compare storm totals and timing across nearby stations, specifically inspecting S04 before and around 2025-04-02 ~10:00 (leaves/bird nest cleaned out), and checking high-elevation S01 for delayed snowmelt tips.
+
+  
+
+  
+Evidence supporting a real issue:
+  
+  
+
+  
+S04 recording 0.0 mm (or slow, drawn-out tips hours after storms) during events when S02, S03, S05 record significant rain and S04's own rh_pct spikes / ghi_wm2 drops.
+
+  
+A spurious rain_mm spike on 2025-04-02 around 10:00 while nearby stations are dry and rh_pct is low (manual tipping during cleaning).
+
+  
+
+  
+What could make it a false alarm:
+  
+  
+
+  
+Isolated convective showers missing one station (check S04's own rh_pct, temp_c, and ghi_wm2 for storm signatures before assuming a missed event).
+
+  
+Daytime rain_mm at S01 when temp_c rises above 0 °C after a cold storm (real delayed snowmelt in an unheated gauge—flag/annotate rather than treating it as a broken gauge needing repair).
+
+  
+
+  
+Decision impact: Cleaning-induced false tips and confirmed clogged-funnel periods during storms → exclude; post-cleaning data → keep.
+
+  
+Recommended Next Step
+
+If you'd like, I can run a read-only inspection script across all 8 data/Sxx.csv and gps/Sxx.nmea files (without modifying any data yet) to gather the exact numbers for each check above and report which issues are confirmed, which are false alarms, and which stations need a visit.
+
+Now inspect the station CSVs and GPS logs. Start with basic data-quality questions: missing or duplicate records, unexpected timestamps or gaps, out-of-range values, flat lines, sudden shifts, and disagreements with GPS time.
+
+Summarize findings by station and channel. For each possible issue, give the timestamps, evidence, possible explanation, and whether you currently think the action should be exclude, correct, or keep. Mark uncertain findings clearly. Don’t modify the source files.
+
+I ran a read-only inspection across all 8 station CSVs (data/S01.csv–S08.csv) and GPS logs (gps/S01.nmea–S08.nmea). No source files were modified.
+
+Below is the summary by station and channel. (Note: several stations also include isolated wind_dir_deg == 360.0 entries alongside 0.0 for due North—S02: 4, S03: 5, S04: 5, S05: 9, S06: 2, S07: 20, S08: 11—which can be kept or normalized 360 -> 0 if strict [0, 360) bounds are needed.)
+
+S01.csv / S01.nmea — Saddle Ridge Hut (2913 m)
+
+  
+Structure & GPS (all channels): 6,048 rows (2025-03-01 00:00–2025-04-11 23:50), 0 gaps, 0 duplicates. GPS clock agrees within 0–2 s of UTC (14 invalid V fixes out of 1,008 $GPRMC lines, no time error). Median GPS location (39.89455, -105.56485, alt 2912.9 m) matches stations.csv (~6.9 m, -0.1 m). Action: Keep.
+
+  
+temp_c brief flatline (2025-03-29 10:00–10:50): 6 consecutive readings (1 hr) at -1.2 °C during a 19.8 mm storm day. Likely steady overcast/storm conditions (uncertain vs. minor quantization). Action: Keep.
+
+  
+wind_kmh jumps & ghi_wm2 (03-02, 03-31): 3 single-step jumps of ~26 km/h (03-14 18:00, 03-24 03:30, 03-24 14:50) look plausible for an exposed 2913 m ridge (max 60.4 km/h). Daily ghi_wm2 totals around 03-02 and 03-31 (S01/S02 ratio 1.00–1.32) show no solar-panel/pyranometer snow burial. Action: Keep.
+
+  
+S02.csv / S02.nmea — North Mesa School (1623 m)
+
+  
+Structure & GPS: 6,048 rows, 0 gaps, 0 duplicates. Clock within 0–2 s of UTC (18 V fixes); location matches stations.csv (~6.7 m, +0.2 m). Action: Keep.
+
+  
+pressure_hpa step jump (2025-03-21 17:20 onward):
+  
+  
+
+  
+Evidence: Jumps +6.5 hPa between 17:10 (836.0 hPa) and 17:20 (842.5 hPa, i.e., 11:20 MDT) while S03–S05 change by 0.0 to -0.1 hPa. Relative to S05 (1644 m, expected S02 - S05 ≈ +2.0 hPa), median S02 - S05 shifts from +1.20 hPa pre-swap (03-01–03-21 17:10) to +8.30 hPa post-swap (03-21 17:20–04-11 23:50).
+
+  
+Explanation: Matches the 2025-03-21 (~11 am) uncalibrated pressure-board swap in maintenance_log.md. Pre-swap data (~0.8 hPa below S05-referenced expectation) is uncertain (could be a small offset or normal synoptic gradient across stations, or the teacher mistaking station pressure for sea-level pressure).
+
+  
+Action: Correct post-2025-03-21 17:20 by subtracting the step offset (~6.5–7.1 hPa), or exclude post-swap pressure_hpa if uncalibrated data cannot be retained.
+
+  
+
+  
+S03.csv / S03.nmea — Valley Library (1523 m)
+
+  
+Structure & GPS: 6,048 rows, 0 gaps, 0 duplicates. Clock within 0–2 s of UTC (13 V fixes); location matches stations.csv (~6.7 m, -0.3 m). Action: Keep.
+
+  
+temp_c extreme sentinel spikes (unlogged):
+  
+  
+
+  
+Evidence: 4 isolated 10-min spikes: 2025-03-05 14:20 (-40.0 °C), 2025-03-12 03:40 (85.0 °C), 2025-04-02 22:10 (-40.0 °C), 2025-04-08 09:50 (85.0 °C).
+
+  
+Explanation: Digital temperature sensor error/reset sentinel codes (-40 / 85 °C).
+
+  
+Action: Exclude those 4 temp_c points.
+
+  
+
+  
+temp_c 80-hour flatline (2025-03-18 06:00–2025-03-21 14:00, unlogged):
+  
+  
+
+  
+Evidence: 481 consecutive intervals stuck at 6.5 °C, dropping -5.6 °C (6.5 -> 0.9 °C) at 14:10, while rh_pct (10–68%), pressure_hpa (827.5–852.9 hPa), and ghi_wm2 (<=747 W/m²) varied normally.
+
+  
+Action: Exclude temp_c during 2025-03-18 06:00–2025-03-21 14:00 (keep all other channels).
+
+  
+
+  
+Other checks: Two short night temp_c flatlines (04-05 07:40–08:50 at -1.4 °C, 04-07 05:40–06:40 at 0.3 °C) are uncertain (likely calm nocturnal pooling; keep with flag). No bias shift detected around 03-06 spider-web brushing (S03 - S07 median -0.80 °C pre vs -0.50 °C post; keep).
+
+  
+S04.csv / S04.nmea — Foothills Community Garden (1763 m)
+
+  
+Structure & GPS: 6,048 rows, 0 gaps, 0 duplicates. Clock within 0–2 s of UTC (26 V fixes); location matches stations.csv (~6.4 m, +0.5 m). Action: Keep.
+
+  
+rain_mm clogged funnel & cleaning dump (~2025-03-29–2025-04-02 16:30):
+  
+  
+
+  
+Evidence: S04 recorded 0.0 mm throughout 2025-03-29–2025-04-01 while nearby stations recorded 26.8–43.6 mm (S02=43.6, S03=30.6, S05=32.0, S06=26.8). On 2025-04-02 at 16:10, 16:20, 16:30 UTC (10:10–10:30 MDT), when rh_pct was 28–32% and ghi_wm2 was 644–662 W/m², S04 logged 11.0, 11.2, 11.2 mm (33.4 mm in 30 min).
+
+  
+Explanation: Matches the 2025-04-02 ~10 am rain-gauge cleaning note in maintenance_log.md. Earlier partial clogging (e.g., 03-06 0.2 mm vs S02=3.4 / S03=6.0) is uncertain.
+
+  
+Action: Exclude rain_mm at 2025-04-02 16:10–16:30 (false tips) and mark 2025-03-29–2025-04-02 16:00 as missing/excluded.
+
+  
+
+  
+temp_c daytime warm bias (2025-03-15 onward, uncertain magnitude/model):
+  
+  
+
+  
+Evidence: Relative to S05 (1644 m), nighttime (ghi == 0) S04 - S05 median stayed unchanged (-1.9 °C pre-03-15 vs -2.0 °C post-03-15), whereas sunny (ghi > 500) median shifted from -1.4 °C pre to +1.0 °C post, reaching +3.9 to +4.5 °C on 2025-04-11 (S04 hit 31.0 °C at 20:10–20:50 vs S05 26.4–26.8 °C and S02 26.7–27.0 °C).
+
+  
+Explanation: Radiative glare or restricted airflow from the 2025-03-15 white repainting of the fence and shield post.
+
+  
+Action: Exclude sunny daytime temp_c post-2025-03-15 (or correct with an irradiance/wind model; uncertain since the bias is non-constant).
+
+  
+
+  
+S05.csv / S05.nmea — Eastside Rec Centre (1644 m)
+
+  
+Structure & GPS metadata discrepancy: 6,048 rows, 0 gaps, 0 duplicates; clock within 0–2 s of UTC (25 V fixes); GPS altitude 1644.1 m (+0.1 m). However, GPS median position is (39.75395, -104.89569) vs. stations.csv (39.57, -104.8957)—a ~20.5 km latitude mismatch (39.75 vs 39.57, digit transposition; also identical to S04's latitude). Uncertain whether install sheet is transposed or GPS lat is misconfigured, though weather data itself is unaffected (keep weather, correct metadata once site address is verified).
+
+  
+rh_pct stuck out-of-range (2025-03-07 12:10–2025-03-11 00:00):
+  
+  
+
+  
+Evidence: 451 rows > 100% (101.0–105.0%), staying 100–105% across sunny afternoons (03-08–03-10, ghi up to 832 W/m²), then dropping -97% (104.0% -> 7.0%) at 2025-03-11 00:10 and tracking S04 normally afterward.
+
+  
+Explanation: Sensor wetting/saturation during the 03-07 storm (explains the 03-10 log note), followed by self-recovery/drying on 03-11 00:10.
+
+  
+Action: Exclude rh_pct for 2025-03-07 12:00 (or 12:10)–2025-03-11 00:00 (do not clip to 100%); keep before and after.
+
+  
+
+  
+temp_c brief flatline: 6 steps at 18.6 °C (03-13 21:00–21:50). Action: Keep.
+
+  
+S06.csv / S06.nmea — South Hills Fire Station (1891 m)
+
+  
+Location: GPS matches stations.csv (~5.1 m, 0.0 m).
+
+  
+-6 hour clock shift after reboot (2025-03-24 16:10 UTC onward):
+  
+  
+
+  
+Evidence: Line 3410 is 2025-03-24 16:00 (T=14.0, p=813.4, ghi=516), followed immediately on line 3411 by 2025-03-24 10:10 (T=14.6, p=813.5, ghi=525), running until 2025-04-11 17:50. This creates 36 differing duplicate timestamps (03-24 10:10–16:00), 600 nighttime-UTC GHI readings, and a 36-row end gap (04-11 18:00–23:50). In S06.nmea line 665 (2025-03-24 11:00:01 logger), $GPRMC reports 17:00:00 UTC (diff = -21,600 s = -6 h) for all 439 remaining RMC lines.
+
+  
+Explanation: Matches the 2025-03-24 battery swap/reboot in maintenance_log.md—logger reset to local MDT (UTC-6) instead of UTC.
+
+  
+Action: Correct all timestamps from line 3411 onward by adding +6 hours (restores all 6,048 rows to UTC with 0 gaps and 0 duplicates).
+
+  
+
+  
+Other channels: 15-step rh_pct == 100.0 (03-29 22:50–03-30 01:10 logger time) occurs during a storm (keep).
+
+  
+S07.csv / S07.nmea — Riverbend Farm (1525 m)
+
+  
+Structure & GPS: 6,048 rows, 0 gaps, 0 duplicates. Clock within 0–2 s of UTC (24 V fixes); location matches stations.csv (~4.4 m, +0.3 m). Action: Keep.
+
+  
+wind_kmh ~4× scale drop (2025-03-26 ~17:00–18:00 onward):
+  
+  
+
+  
+Evidence: For winds > 5 km/h, pre-03-26 17:00 median ratios are S07/S08 = 0.914 (n=2624) and S07/S03 = 0.969 (n=2703); post-03-26 18:00 ratios drop to S07/S08 = 0.233 (n=1679) and S07/S03 = 0.239 (n=1484).
+
+  
+Explanation: Matches the 2025-03-26 anemometer replacement with a different-brand sensor using a different pulse-per-wind-speed factor. (Pre-swap 03-01–03-26 shows no obvious zero-wind outage.)
+
+  
+Action: Correct post-swap wind_kmh with a verified calibration multiplier (or exclude until sensor calibration specs are checked; exact offset/high-wind linearity is uncertain without datasheet).
+
+  
+
+  
+Other checks: Two 6-step night temp_c flatlines (03-10 09:10–10:00 at -2.7 °C, 03-20 11:50–12:40 at -5.8 °C) appear benign (keep).
+
+  
+S08.csv / S08.nmea — Plains Grange Hall (1437 m)
+
+  
+GPS: Clock within 0–2 s of UTC (22 V fixes); location matches stations.csv (~5.9 m, +0.4 m).
+
+  
+Missing outage block (2025-03-16 14:00–2025-03-18 01:30 UTC):
+  
+  
+
+  
+Evidence: 214 consecutive 10-min rows missing between lines 2244 and 2245, matching a 36-hour gap in S08.nmea (03-16 13:00:01 to 03-18 02:00:01) and the 2025-03-17 SIM outage note.
+
+  
+Action: Exclude / leave as missing (do not interpolate a 36-hour multi-channel gap).
+
+  
+
+  
+Appended duplicate day (2025-04-05 00:00–23:50):
+  
+  
+
+  
+Evidence: Lines 5836–5979 (after 2025-04-11 23:50 on line 5835) contain an identical second copy of all 144 rows for 2025-04-05, explaining the 2025-04-05 log note.
+
+  
+Action: Exclude / deduplicate lines 5836–5979.
+
+  
+
+  
+Compare the possible issues you found with the maintenance log and station metadata. Which findings have a plausible explanation in the notes? Which ones are not explained? Please be careful about timing: a maintenance note may explain a change only if its date and time line up with the data.
+
+Update the evidence summary, but don’t turn a plausible explanation into a confirmed cause unless the files support that.
+
+Comparing our data findings against maintenance_log.md and stations.csv (converting Colorado local time: MST = UTC-7 before 2025-03-09, MDT = UTC-6 from 2025-03-09 onward):
+
+1. Findings with a Plausible Explanation in maintenance_log.md
+Station & Channel	Data Anomaly & Timing (UTC / Local)	Maintenance Note & Timing Alignment	Assessment (Confirmed vs. Plausible)
+S06 timestamp_utc	Between line 3410 (2025-03-24 16:00 UTC / 10:00 MDT) and line 3411 (2025-03-24 10:10), logger timestamps jump -6 h and stay -6 h through 2025-04-11. S06.nmea line 665 (11:00:01 logger) reports $GPRMC 17:00:00 UTC.	2025-03-24: Battery flat, swapped/rebooted, "clock showed the right time on the screen so I left it." Aligns on date and explains local MDT (UTC-6) vs. UTC.	Confirmed in files that logger clock shifted -6 h to UTC-6 ($GPRMC proves true UTC); plausible/consistent that the battery-swap reboot caused it.
+S02 pressure_hpa	Sharp +6.5 hPa jump between 2025-03-21 17:10 UTC (11:10 MDT, 836.0 hPa) and 17:20 UTC (11:20 MDT, 842.5 hPa), shifting S02 - S05 median from +1.20 to +8.30 hPa.	2025-03-21: Swapped pressure board "around 11 am" without calibrating. Aligns within ~20 minutes (11:10–11:20 MDT).	Confirmed step jump at swap time; plausible that uncalibrated spare caused the +6.5–7.1 hPa offset. Note: "a bit off" pre-swap is unconfirmed—pre-swap S02 - S05 (+1.20 vs expected +2.0 hPa) is near synoptic noise, so the teacher may have compared station pressure to sea-level pressure.
+S04 rain_mm	0.0 mm across 2025-03-29–04-01 (other stations: 26.8–43.6 mm), then 33.4 mm (11.0, 11.2, 11.2) on 2025-04-02 16:10–16:30 UTC (10:10–10:30 MDT) during dry sun (rh 28–32%).	2025-04-02: Rain gauge funnel full of leaves/bird nest, "Cleaned it out around 10." Aligns to ~10 minutes (10:10–10:30 MDT).	Confirmed spurious 33.4 mm burst during cleaning and dry zero-bias during 03-29–04-01 (note S04 still recorded 4.2 mm on 03-19 and 0.2 mm on 03-23, so full clogging occurred between 03-20/24 and 03-29).
+S04 temp_c	Nighttime (ghi == 0) S04 - S05 median is unchanged (-1.9 °C pre-03-15 vs -2.0 °C post-03-15), while sunny (ghi > 400/500) S04 - S05 shifts from -1.4 °C pre-03-15 (-0.25 to -4.0 °C daily) to -0.30 / +0.35 °C on 03-15–03-16 and climbs to +2.75 to +4.45 °C in 04-07–04-11 (31.0 °C on 04-11).	2025-03-15: Repainted fence and shield post "nice and white." Date aligns with the shift from negative daytime differences to zero/positive differences.	Plausible explanation only (not proven): white-paint glare or obstructed louvers + stronger April irradiance (~1000 W/m²) fits a daytime-only heating bias, but we cannot rule out spring microclimate/vegetation effects without inspecting the shield.
+S05 rh_pct	Stuck > 100% (101.0–105.0%, 451 rows) from 2025-03-07 12:10 UTC (05:10 MST) to 2025-03-11 00:00 UTC (2025-03-10 18:00 MDT), then drops -97% (104 -> 7%) at 2025-03-11 00:10 UTC.	2025-03-10: "Kids asked why the humidity says 100 all week when it's sunny." Matches 03-08–03-10 sunny days when S05 read 100–105%.	Plausible match on timing (it had been stuck since Friday 03-07, ~3 days—colloquially "all week"—and recovered on 03-10 evening MDT right after the note, though the log lists no repair).
+S07 wind_kmh	Pre-2025-03-26 17:00 UTC (11:00 MDT), S07/S08 = 0.914 and S07/S03 = 0.969 (>5 km/h); low/brief drop 15:40–17:30 UTC (0.2–1.1 km/h); post-18:00 UTC (12:00 MDT), S07/S08 = 0.233 and S07/S03 = 0.239 (~4× lower).	2025-03-26: Old anemometer cups cracked; fitted different-brand spare into same port (no hour given). Date matches cleanly.	Plausible explanation: different-brand pulse/calibration factor explains the ~4× post-swap scale drop. Note: 03-01–03-25 shows no prior cracked-cup outage, so either cracking happened on 03-26 (15:40–17:30) or was caught before total seizure.
+S08 outage gap	214 missing rows in S08.csv and 36 missing hours in S08.nmea from 2025-03-16 14:00 UTC (08:00 MDT) to 2025-03-18 01:30 UTC (03-17 19:30 MDT).	2025-03-17: Stopped showing on website "since yesterday morning"; topped up SIM, "came back in the evening." Aligns to the hour (08:00 MDT 03-16 to 19:40 MDT 03-17).	Plausible explanation for missing records if this pack was exported from website-ingested data (the notes don't prove whether the logger itself lost data locally or simply failed to upload).
+S08 duplicate day	144 identical duplicate rows for 2025-04-05 00:00–23:50 appended at the end of S08.csv (lines 5836–5979, after 2025-04-11 23:50).	2025-04-05: "Website showed the same day twice? Ignored, probably the website." Matches the exact duplicated date (2025-04-05).	Plausible link (date matches), though the note doesn't explain why the duplicate block was written at the very end of the CSV after 2025-04-11.
+2. Findings NOT Explained by maintenance_log.md or stations.csv
+
+  
+S03 temp_c sentinel spikes (unlogged):
+  
+  
+
+  
+2025-03-05 14:20 (-40.0 °C), 2025-03-12 03:40 (85.0 °C), 2025-04-02 22:10 (-40.0 °C), 2025-04-08 09:50 (85.0 °C). No matching maintenance note (the 03-06 and 04-09 S03 notes are routine checks).
+
+  
+
+  
+S03 80-hour temp_c flatline (unlogged):
+  
+  
+
+  
+2025-03-18 06:00–2025-03-21 14:00 (481 consecutive intervals at 6.5 °C, dropping -5.6 °C at 14:10 while rh_pct, pressure_hpa, and ghi_wm2 varied normally). Completely absent from the maintenance log.
+
+  
+
+  
+S05 latitude discrepancy (~20.5 km):
+  
+  
+
+  
+stations.csv lists lat = 39.57, while gps/S05.nmea median is 39.75395 (a 39.57 vs 39.75 digit transposition, and notably identical to S04's 39.75395). Not mentioned in either file.
+
+  
+
+  
+Minor benign/unexplained items:
+  
+  
+
+  
+Brief 1-hour (6–8 step) temp_c flatlines at S01 (03-29 10:00–10:50), S03 (04-05, 04-07), S05 (03-13), S07 (03-10, 03-20), and wind_dir_deg == 360.0 at S02–S08.
+
+  
+
+  
+3. Maintenance Notes with No Observed Data Anomaly
+
+  
+2025-03-02 S01 (cleared snow off solar panel) & 2025-03-31 S01 (snowed in, data still coming in): S01 shows complete rows and normal ghi_wm2 (S01/S02 daily sum ratio 1.00–1.32).
+
+  
+2025-03-06 S03 (brushed spider webs off radiation shield) & 2025-04-09 S03 (routine check, all good): No clear temperature bias change around 03-06 (S03 - S07 median -0.80 °C pre vs -0.50 °C post).
+
+  
+4. Updated Evidence Summary & Recommended Actions
+Station	Channel / Scope	Window (UTC)	Status & Evidence Summary	Recommended Action
+S01	All channels	Full period (03-01–04-11)	Clean GPS (0–2 s), 0 gaps/dups; 1-hr -1.2 °C storm plateau (03-29) & ridge gusts look natural	Keep
+S02	pressure_hpa	2025-03-21 17:20–04-11 23:50	+6.5 hPa step at swap (11:20 MDT); S02 - S05 shifts +1.20 -> +8.30 hPa (uncalibrated spare)	Correct (subtract offset) or Exclude; pre-swap ~0.8 hPa diff uncertain (Keep)
+S03	temp_c	03-05 14:20, 03-12 03:40, 04-02 22:10, 04-08 09:50	Unexplained -40.0 / 85.0 °C error spikes	Exclude (4 points)
+S03	temp_c	2025-03-18 06:00–2025-03-21 14:00	Unexplained 481-step flatline at 6.5 °C (-5.6 °C jump on recovery)	Exclude (temp_c only; Keep other channels)
+S04	rain_mm	2025-03-29 00:00–2025-04-02 16:30	0.0 mm during 03-29–04-01 storms + 33.4 mm dump at 04-02 16:10–16:30 (10:10–10:30 MDT cleaning)	Exclude (04-02 16:10–16:30 false tips & 03-29–04-02 16:00 clogged span); earlier March uncertain
+S04	temp_c (daytime)	2025-03-15–04-11 23:50	Daytime S04 - S05 rises from -1.4 °C pre-03-15 to +1.0 °C post (up to +4.45 °C on 04-11); nighttime unchanged (-1.9 vs -2.0 °C). Plausibly linked to white paint, unconfirmed	Exclude sunny daytime temp_c or Correct with GHI/wind model (uncertain)
+S05	stations.csv lat	Metadata	39.57 vs GPS 39.75395 (~20.5 km, unexplained)	Correct metadata after verifying site address (Keep weather)
+S05	rh_pct	2025-03-07 12:10–2025-03-11 00:00	451 rows 101–105% through sunny days (03-08–03-10), then -97% drop at 03-11 00:10	Exclude (rh_pct in window; Keep before & after)
+S06	timestamp_utc	Line 3411 onward (2025-03-24 10:10–04-11 17:50 logger)	-6 h (-21,600 s) vs $GPRMC UTC after 03-24 battery reboot; creates 36 overlap dups & 600 night GHI rows	Correct (add +6 hours from line 3411 onward)
+S07	wind_kmh	2025-03-26 ~17:40–04-11 23:50	S07/S08 ratio drops 0.914 -> 0.233 on day of different-brand anemometer swap	Correct (if calibration constant verified) or Exclude (uncertain without datasheet)
+S08	All channels	2025-03-16 14:00–2025-03-18 01:30	214 missing CSV rows + 36h GPS gap; timing matches SIM outage	Exclude / leave missing
+S08	All channels	2025-04-05 00:00–23:50 (lines 5836–5979)	144 identical duplicate rows appended after 2025-04-11 23:50; matches 04-05 note	Exclude / deduplicate (lines 5836–5979)
+Help me turn the checks we have discussed into a small, understandable program. It must accept the data-pack folder as a command-line argument, work on another pack with the same format, and write flags.csv to the directory where I run it.
+
+Propose the checks, how each will avoid obvious false positives, and how the output fields will be populated. Keep the implementation focused on defensible issues; explain any thresholds before using them. Don’t write the code yet.
+
+Here is a proposed design for a small, standalone Python program (standard library only) that takes <data_pack_dir> as a command-line argument, infers station IDs, logging interval, and date span dynamically from the pack, leaves source files untouched, and writes flags.csv to the current working directory.
+
+1. Proposed Checks, Thresholds, and False-Positive Controls
+
+(Note: Before running cross-station comparisons in Sections D–F, any station with a verified GPS clock offset in Check 2a is aligned to true UTC in memory so a clock jump does not trigger cascading false alarms across other channels.)
+
+A. Structural & Timestamp Integrity (data/*.csv)
+
+  
+
+  
+
+duplicate_timestamps / non_monotonic_timestamps
+
+
+  
+
+  
+What it checks: Duplicate timestamp_utc keys or any row where dt[i] <= dt[i-1]. Distinguishes exact identical duplicates (e.g., appended export block) from differing duplicates (e.g., clock jump backwards).
+
+  
+Threshold: count > 1 or dt[i] <= dt[i-1] (0 tolerance, since time-series timestamps must be unique and strictly increasing).
+
+  
+False-positive control: Derives ordering and duplicates strictly from parsed datetimes without assuming fixed row counts.
+
+  
+
+  
+
+  
+
+  
+
+missing_intervals (gaps)
+
+
+  
+
+  
+What it checks: Missing steps on the expected regular grid (logger_interval_min from stations.csv) across the pack's time span, grouped into contiguous spans.
+
+  
+Threshold: >= 1 missing interval (grouped into contiguous [start, end] spans).
+
+  
+False-positive control: Uses each station's logger_interval_min (not hardcoded 10), ignores dates before a station's installed date in stations.csv, and evaluates gaps after correcting any GPS-verified clock shift in memory so a timezone shift isn't misreported as missing data at the end of the file.
+
+  
+
+  
+
+  
+B. GPS Clock & Metadata Cross-Checks (gps/*.nmea + stations.csv)
+
+  
+
+  
+
+clock_offset_vs_gps
+
+
+  
+
+  
+What it checks: Compares logger_timestamp against $GPRMC UTC time+date (logger - gps_utc). Groups contiguous segments where the clock is offset or drifting.
+
+  
+Threshold: |diff_s| > 60 s sustained across >= 2 consecutive valid fixes.
+  
+  
+
+  
+Why 60 s and >= 2 fixes: Observed normal serial logging latency is 0–2 s (max 2 s), so 60 s provides a 30× safety margin against logging jitter while still catching any drift or timezone/DST jump (>= 3,600 s) well below one 10-minute interval. Requiring >= 2 consecutive valid fixes ignores single corrupted NMEA lines.
+
+  
+
+  
+False-positive control: Only evaluates $GPRMC lines with fix status A and valid date/time fields (ignoring V no-fix records).
+
+  
+
+  
+
+  
+
+  
+
+metadata_coord_mismatch & metadata_elev_mismatch
+
+
+  
+
+  
+What it checks: Compares median latitude/longitude from valid $GPRMC (A) fixes and median altitude from valid $GPGGA (fix_quality >= 1) fixes against stations.csv.
+
+  
+Threshold: Horizontal distance > 500 m or vertical difference > 50 m, requiring >= 10 valid fixes.
+  
+  
+
+  
+Why 500 m / 50 m: Consumer GPS horizontal scatter observed across valid stations is 4–7 m, and vertical scatter is ~10–15 m (median within 0.5 m). Thresholds of 500 m and 50 m eliminate normal GPS noise while reliably catching coordinate typos, sign flips, or swapped stations (e.g., 20.5 km).
+
+  
+
+  
+False-positive control: Uses median (resistant to multipath outliers) over valid fixes only, and checks >= 10 fixes.
+
+  
+
+  
+
+  
+C. Physical Range, Sentinels, & Nighttime Solar (data/*.csv)
+
+  
+
+  
+
+out_of_range & temp_spike_sentinel
+
+
+  
+
+  
+What it checks: Hard physical limits (temp_c outside [-50, 55] °C, rh_pct outside [0, 100] %, pressure_hpa outside [500, 1050] hPa, wind_kmh outside [0, 200] km/h, wind_dir_deg outside [0, 360] °, rain_mm < 0 or non-0.2 mm multiple, ghi_wm2 outside [0, 1361] W/m²), plus single-interval sensor error spikes (|T[i] - T[i-1]| >= 20 °C immediately followed by |T[i+1] - T[i]| >= 20 °C in the opposite direction).
+  
+  
+
+  
+Why ±20 °C jump-and-return: Error codes like -40.0 °C sit inside physical ambient limits ([-50, 55]), so range bounds alone miss them, while a real weather front doesn't plunge 20+ °C and snap back 20+ °C in 20 minutes.
+
+  
+
+  
+False-positive control: Allows wind_dir_deg == 360.0 (standard meteorological North alongside 0.0) so it isn't falsely flagged as out-of-range.
+
+  
+
+  
+
+  
+
+  
+
+ghi_nighttime_nonzero
+
+
+  
+
+  
+What it checks: Significant irradiance (ghi_wm2 > 20 W/m²) when the sun is well below the horizon, computed from station lat, lon, and UTC timestamp.
+
+  
+Threshold: Solar elevation < -5° and ghi_wm2 > 20 W/m² for >= 2 intervals.
+  
+  
+
+  
+Why < -5° and 20 W/m²: Works at any longitude/season (no hardcoded UTC night hours), avoids twilight/refraction edge cases near 0°, and ignores tiny dark-offset noise (1–5 W/m²).
+
+  
+
+  
+False-positive control: Run before or alongside clock diagnostics as a cross-check; if caused by a known GPS clock shift, it confirms the clock issue rather than falsely blaming the pyranometer.
+
+  
+
+  
+
+  
+D. Flatlines & Stuck Sensors (data/*.csv)
+
+  
+
+  
+
+flatline_sensor
+
+
+  
+
+  
+What it checks: Consecutive identical values in temp_c, pressure_hpa, wind_kmh, or wind_dir_deg.
+
+  
+Thresholds & False-positive control:
+  
+  
+
+  
+temp_c / pressure_hpa: >= 18 consecutive identical intervals (3 hours at 10-min logging). Natural nocturnal/storm plateaus of 6–8 steps (60–80 min) occur in healthy data; requiring 3 hours avoids those false positives while catching real freezes (like 80 hours at 6.5 °C).
+
+  
+wind_kmh: >= 12 identical non-zero steps (2 hours), or >= 36 0.0 km/h steps (6 hours) while peer median wind > 5 km/h. Prevents flagging calm nights.
+
+  
+wind_dir_deg: >= 18 identical steps (3 hours) only while wind_kmh > 2.0 km/h. Prevents flagging a stationary vane in calm air.
+
+  
+
+  
+
+  
+
+  
+
+  
+
+rh_stuck_saturated
+
+
+  
+
+  
+What it checks: Consecutive rh_pct > 100.0 runs (merged with adjacent 100.0% plateau points), or prolonged rh_pct >= 99.5% under dry/sunny conditions.
+
+  
+Threshold: Any rh_pct > 100.0 run, or >= 12 consecutive intervals (2 hours) with rh_pct >= 99.5% while ghi_wm2 > 300 W/m² and peer median rh_pct < 75%.
+  
+  
+
+  
+Why: Real storms/fog can hold rh_pct == 100.0% for hours at night or during rain, so 100% alone is a false positive without checking irradiance and dry peers.
+
+  
+
+  
+
+  
+
+  
+E. Cross-Station Step Jumps & Scale Shifts (Peer-Referenced)
+
+  
+
+  
+
+pressure_step_offset (and pressure_baseline_mismatch)
+
+
+  
+
+  
+What it checks: Computes each station's elevation-adjusted pressure residual against the peer median (P_i(t) - P_peer_med(t) - ΔP_std(elev_i, elev_peer)). Detects a sudden step change in one station's residual, or a large persistent baseline offset.
+
+  
+Threshold: Single-step residual jump >= 3.0 hPa while peers change < 1.0 hPa, where the 24 h post-jump median residual differs from the 24 h pre-jump median by >= 2.5 hPa (or full-pack median offset >= 5.0 hPa).
+  
+  
+
+  
+Why 3.0 / 2.5 hPa and < 1.0 hPa peer change: Real synoptic pressure changes affect nearby stations together; requiring quiet peers and a 24 h sustained shift prevents flagging sharp frontal passages or single-point glitches. Elevation adjustment prevents high-altitude stations from looking biased.
+
+  
+
+  
+
+  
+
+  
+
+  
+
+wind_scale_shift
+
+
+  
+
+  
+What it checks: Compares rolling 24-hour median wind ratio R_i = wind_i / median_peer_wind (for intervals where median_peer_wind >= 5.0 km/h) before vs. after each candidate day to detect a sustained calibration/sensor-swap shift.
+
+  
+Threshold: Post-window median ratio shifts by >= 2.0× (drops to <= 0.5× or rises >= 2.0× of pre-window baseline ratio) and persists across >= 3 days (or until end of pack).
+  
+  
+
+  
+Why >= 5.0 km/h, self-baseline, and >= 3 days: Filtering out calm periods avoids division-by-near-zero noise; comparing to the station's own pre-shift ratio respects natural site shelter differences; requiring multi-day persistence avoids flagging localized windy/calm days.
+
+  
+
+  
+
+  
+
+  
+
+  
+
+**temp_daytime_drift (Optional / UNCERTAIN) **
+
+
+  
+
+  
+What it checks: Compares each station's temperature residual vs. elevation-adjusted peers separately at night (solar_elev < 0°) and high sun (ghi_wm2 > 500 W/m²) across rolling windows. Flags if nighttime residual stays stable (|Δ_night| < 1.0 °C) while daytime sunny residual shifts by >= 2.0 °C over >= 5 days.
+
+  
+False-positive control: Separates radiative/shield-heating effects from real elevation or synoptic temperature changes, and marks findings as UNCERTAIN (investigate) rather than hard errors because gradual microclimate shifts can look similar.
+
+  
+
+  
+
+  
+F. Precipitation Checks (rain_mm)
+
+  
+
+  
+
+rain_dry_spike (spurious tips / cleaning dump)
+
+
+  
+
+  
+What it checks: Large 10-minute rain totals occurring in dry, sunny, or isolated conditions.
+
+  
+Threshold: rain_mm >= 5.0 mm in one interval (>= 30 mm/h equivalent) while rh_pct < 75% and (ghi_wm2 > 200 W/m² or all peers record 0.0 mm within ±3 hours).
+
+  
+False-positive control: Real heavy cloudbursts happen with high humidity (rh >= 75–80%) and overcast/low solar radiation, so they are never flagged.
+
+  
+
+  
+
+  
+
+  
+
+rain_clog_suspected (missed multi-day storms)
+
+
+  
+
+  
+What it checks: Multi-day periods (48 h rolling windows) where the network clearly experiences widespread rain, yet one station records 0.0 mm.
+
+  
+Threshold: >= 75% of peer stations record >= 2.0 mm (and peer median >= 5.0 mm) over a 48 h window while the target station records 0.0 mm and its mean temp_c > 1.0 °C.
+
+  
+False-positive control: Requiring >= 75% of peers over 48 hours eliminates isolated convective showers; requiring temp_c > 1.0 °C avoids falsely flagging unheated tipping buckets at cold high-altitude stations where precipitation falls as snow.
+
+  
+
+  
+
+  
+2. Proposed flags.csv Schema & Field Population
+
+Writing one row per flagged event/span (sorted by station_id, start_timestamp_utc) keeps flags.csv compact (~15–30 rows instead of thousands of repeated rows) while still giving exact timestamp ranges for downstream filtering:
+
+Column	How It Is Populated	Example
+station_id	Station ID from stations.csv / filename	S06
+channel	Affected CSV column, metadata, or all	timestamp_utc
+check_name	Stable rule ID from the list above	clock_offset_vs_gps
+severity	HIGH (structural/invalid), MEDIUM (strong anomaly), or UNCERTAIN (needs judgment)	HIGH
+suggested_action	exclude, correct, or investigate	correct
+start_timestamp_utc	First affected timestamp (YYYY-MM-DD HH:MM), or N/A for static metadata	2025-03-24 10:10
+end_timestamp_utc	Last affected timestamp (YYYY-MM-DD HH:MM), or N/A	2025-04-11 17:50
+record_count	Number of CSV rows (or missing intervals) in the span (1 for single point/metadata)	2638
+evidence	Measured numbers from the files supporting the flag	logger - GPS_UTC = -21600s across 439 RMC fixes
+threshold_triggered	Exact threshold rule that fired, for auditability	abs(diff_s) > 60s for >= 2 consecutive valid RMC
+Quick Questions Before Writing the Code
+
+  
+Granularity: Does this span-level flags.csv work for you, or do you also want a flag/option for row-by-row output?
+
+  
+Optional Check 11 (temp_daytime_drift): Should we include it (marked UNCERTAIN / investigate) or leave it out to keep the program strictly focused on sharper faults?
+
+  
+Output location: Confirming flags.csv should overwrite if run again in the same working directory, and print a short terminal summary to stdout as well?
+
+  
+Implement the agreed checker in Python/ Checker.py. It should read the input folder from a command-line argument, leave the source data unchanged, and write flags.csv in the current working directory.
+
+Use the agreed columns: station_id, channel, start_utc, end_utc, issue, action, and note. Make the output usable when there are no flags, and give a clear error if the input folder or required files are missing.
+
+Please show me the code and explain how to run it. Don’t invent findings or maintenance details that aren’t in the pack.
+
+I implemented the checker in Checker.py using only Python's standard library. Source files in the data pack are left untouched, and flags.csv is written to the current working directory.
+
+How to Run It
+
+From whatever directory where you want flags.csv written:
+
+powershell
+python e:\Hetvi-VikaniAERON_SYSTEM\Python\Checker.py e:\Hetvi-VikaniAERON_SYSTEM
+
+Or to check a different data pack with the same layout (stations.csv, data/<station_id>.csv, gps/<station_id>.nmea):
+
+powershell
+python e:\Hetvi-VikaniAERON_SYSTEM\Python\Checker.py path\to\other_pack
+
+  
+Output: Writes flags.csv in the current working directory with columns station_id,channel,start_utc,end_utc,issue,action,note. When no issues are found, it still writes the header row and exits with 0.
+
+  
+Errors: If the input folder, stations.csv, data/, gps/, any station's .csv/.nmea, or required columns are missing, it prints Error: ... to stderr, exits with 1, and does not write flags.csv.
+
+  
+Verification Results
+
+Tested via a standalone test script run from a separate working directory:
+
+
+  
+This data pack (e:\Hetvi-VikaniAERON_SYSTEM): Exited 0 and wrote 18 flags covering S02 (pressure_step_offset), S03 (temp_spike_sentinel, out_of_range, flatline_sensor), S04 (rain_clog_suspected, rain_dry_spike, temp_daytime_drift), S05 (rh_stuck_saturated, metadata_coord_mismatch), S06 (clock_offset_vs_gps), S07 (wind_scale_shift), and S08 (missing_intervals, duplicate_timestamps_identical).
+
+  
+Clean 3-station synthetic pack: Exited 0 and wrote flags.csv with the header row only (0 flags).
+
+  
+Missing directory / missing stations.csv: Exited 1 with clear stderr error messages and wrote no flags.csv.
+
+  
+Code (Checker.py)
+python
+#!/usr/bin/env python3
+"""Data-quality checker for Ridgeline weather-station data packs.
+Reads <data_pack_dir> from the command line without modifying source files and
+writes flags.csv in the current working directory.
+"""
+from __future__ import annotations
+import argparse
+import csv
+import math
+import statistics
+import sys
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+from datetime import datetime, timedelta
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple
+FLAG_COLUMNS = [
+    "station_id",
+    "channel",
+    "start_utc",
+    "end_utc",
+    "issue",
+    "action",
+    "note",
+]
+REQUIRED_STATION_COLS = {
+    "station_id",
+    "lat",
+    "lon",
+    "elevation_m",
+    "installed",
+    "logger_interval_min",
+}
+REQUIRED_DATA_COLS = {
+    "timestamp_utc",
+    "temp_c",
+    "rh_pct",
+    "pressure_hpa",
+    "wind_kmh",
+    "wind_dir_deg",
+    "rain_mm",
+    "ghi_wm2",
+}
+@dataclass
+class Flag:
+    station_id: str
+    channel: str
+    start_utc: str
+    end_utc: str
+    issue: str
+    action: str
+    note: str
+@dataclass
+class StationMeta:
+    station_id: str
+    lat: float
+    lon: float
+    elevation_m: float
+    installed: datetime
+    interval_min: int
+@dataclass
+class Record:
+    line_no: int
+    raw_ts: datetime
+    utc_ts: datetime
+    temp_c: Optional[float]
+    rh_pct: Optional[float]
+    pressure_hpa: Optional[float]
+    wind_kmh: Optional[float]
+    wind_dir_deg: Optional[float]
+    rain_mm: Optional[float]
+    ghi_wm2: Optional[float]
+def fmt_ts(dt: datetime) -> str:
+    return dt.strftime("%Y-%m-%d %H:%M")
+def parse_float(val: str) -> Optional[float]:
+    s = val.strip()
+    if not s or s.lower() in {"na", "nan", "null", "none"}:
+        return None
+    try:
+        num = float(s)
+    except ValueError:
+        return None
+    return None if math.isnan(num) else num
+def std_pressure_hpa(elev_m: float) -> float:
+    """Standard atmosphere barometric pressure (hPa) at elevation_m."""
+    return 1013.25 * (1.0 - 2.25577e-5 * elev_m) ** 5.25588
+def haversine_m(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    """Great-circle distance in meters between two WGS84 coordinates."""
+    r = 6_371_000.0
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp = math.radians(lat2 - lat1)
+    dl = math.radians(lon2 - lon1)
+    a = math.sin(dp / 2.0) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2.0) ** 2
+    return 2.0 * r * math.atan2(math.sqrt(a), math.sqrt(1.0 - a))
+def solar_elevation_deg(lat: float, lon: float, dt_utc: datetime) -> float:
+    """Approximate solar elevation angle (degrees) for a UTC timestamp."""
+    doy = dt_utc.timetuple().tm_yday
+    hour_utc = dt_utc.hour + dt_utc.minute / 60.0 + dt_utc.second / 3600.0
+    gamma = 2.0 * math.pi / 365.0 * (doy - 1 + (hour_utc - 12.0) / 24.0)
+    eqtime = 229.18 * (
+        0.000075
+        + 0.001868 * math.cos(gamma)
+        - 0.032077 * math.sin(gamma)
+        - 0.014615 * math.cos(2 * gamma)
+        - 0.040849 * math.sin(2 * gamma)
+    )
+    decl = (
+        0.006918
+        - 0.399912 * math.cos(gamma)
+        + 0.070257 * math.sin(gamma)
+        - 0.006758 * math.cos(2 * gamma)
+        + 0.000907 * math.sin(2 * gamma)
+        - 0.002697 * math.cos(3 * gamma)
+        + 0.001480 * math.sin(3 * gamma)
+    )
+    tst = (hour_utc * 60.0 + eqtime + 4.0 * lon) % 1440.0
+    ha = math.radians(tst / 4.0 - 180.0)
+    lat_r = math.radians(lat)
+    cos_z = math.sin(lat_r) * math.sin(decl) + math.cos(lat_r) * math.cos(decl) * math.cos(ha)
+    cos_z = max(-1.0, min(1.0, cos_z))
+    return 90.0 - math.degrees(math.acos(cos_z))
+def parse_nmea_coord(val_str: str, hemi: str) -> Optional[float]:
+    if not val_str or not hemi:
+        return None
+    try:
+        val = float(val_str)
+    except ValueError:
+        return None
+    deg = int(val // 100)
+    mins = val - deg * 100.0
+    dec = deg + mins / 60.0
+    if hemi in {"S", "W"}:
+        dec = -dec
+    return dec
+def load_pack_metadata(pack_dir: Path) -> Dict[str, StationMeta]:
+    if not pack_dir.exists() or not pack_dir.is_dir():
+        raise FileNotFoundError(f"Input folder does not exist or is not a directory: {pack_dir}")
+    stations_path = pack_dir / "stations.csv"
+    data_dir = pack_dir / "data"
+    gps_dir = pack_dir / "gps"
+    if not stations_path.is_file():
+        raise FileNotFoundError(f"Required file missing: {stations_path}")
+    if not data_dir.is_dir():
+        raise FileNotFoundError(f"Required directory missing: {data_dir}")
+    if not gps_dir.is_dir():
+        raise FileNotFoundError(f"Required directory missing: {gps_dir}")
+    stations: Dict[str, StationMeta] = {}
+    with stations_path.open(newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        if not reader.fieldnames or not REQUIRED_STATION_COLS.issubset(reader.fieldnames):
+            raise ValueError(
+                f"stations.csv missing required columns: {sorted(REQUIRED_STATION_COLS)}"
+            )
+        for row in reader:
+            sid = row["station_id"].strip()
+            if not sid:
+                continue
+            stations[sid] = StationMeta(
+                station_id=sid,
+                lat=float(row["lat"]),
+                lon=float(row["lon"]),
+                elevation_m=float(row["elevation_m"]),
+                installed=datetime.strptime(row["installed"].strip(), "%Y-%m-%d"),
+                interval_min=int(row["logger_interval_min"]),
+            )
+    if not stations:
+        raise ValueError("stations.csv contains no station rows.")
+    for sid in stations:
+        csv_path = data_dir / f"{sid}.csv"
+        nmea_path = gps_dir / f"{sid}.nmea"
+        if not csv_path.is_file():
+            raise FileNotFoundError(f"Required station CSV missing: {csv_path}")
+        if not nmea_path.is_file():
+            raise FileNotFoundError(f"Required station GPS log missing: {nmea_path}")
+    return stations
+def inspect_gps(
+    meta: StationMeta, gps_path: Path
+) -> Tuple[List[Flag], List[Tuple[datetime, datetime, datetime, int]]]:
+    """Check GPS coordinates, elevation, and logger clock offsets."""
+    flags: List[Flag] = []
+    rmc_obs: List[Tuple[datetime, int]] = []
+    lats: List[float] = []
+    lons: List[float] = []
+    alts: List[float] = []
+    with gps_path.open(encoding="utf-8", errors="replace") as f:
+        for line in f:
+            line = line.strip()
+            if "," not in line:
+                continue
+            ts_str, nmea = line.split(",", 1)
+            try:
+                log_ts = datetime.strptime(ts_str.strip(), "%Y-%m-%d %H:%M:%S")
+            except ValueError:
+                continue
+            parts = nmea.split("*")[0].split(",")
+            stype = parts[0]
+            if stype == "$GPRMC" and len(parts) >= 10:
+                time_s, status = parts[1], parts[2]
+                lat_s, ns, lon_s, ew = parts[3], parts[4], parts[5], parts[6]
+                date_s = parts[9]
+                if status == "A" and len(time_s) >= 6 and len(date_s) == 6:
+                    try:
+                        gps_dt = datetime.strptime(date_s + time_s[:6], "%d%m%y%H%M%S")
+                    except ValueError:
+                        gps_dt = None
+                    if gps_dt is not None:
+                        diff_s = round((log_ts - gps_dt).total_seconds())
+                        rmc_obs.append((log_ts, diff_s))
+                    lat = parse_nmea_coord(lat_s, ns)
+                    lon = parse_nmea_coord(lon_s, ew)
+                    if lat is not None and lon is not None:
+                        lats.append(lat)
+                        lons.append(lon)
+            elif stype == "$GPGGA" and len(parts) >= 10:
+                fix_q = parts[6]
+                alt = parse_float(parts[9])
+                if fix_q not in {"", "0"} and alt is not None:
+                    alts.append(alt)
+    if len(lats) >= 10 and len(lons) >= 10:
+        med_lat = statistics.median(lats)
+        med_lon = statistics.median(lons)
+        dist_m = haversine_m(med_lat, med_lon, meta.lat, meta.lon)
+        if dist_m > 500.0:
+            flags.append(
+                Flag(
+                    station_id=meta.station_id,
+                    channel="metadata",
+                    start_utc="N/A",
+                    end_utc="N/A",
+                    issue="metadata_coord_mismatch",
+                    action="investigate",
+                    note=(
+                        f"GPS median ({med_lat:.5f}, {med_lon:.5f}) differs by "
+                        f"{dist_m:.0f} m from stations.csv ({meta.lat}, {meta.lon})"
+                    ),
+                )
+            )
+    if len(alts) >= 10:
+        med_alt = statistics.median(alts)
+        alt_diff = med_alt - meta.elevation_m
+        if abs(alt_diff) > 50.0:
+            flags.append(
+                Flag(
+                    station_id=meta.station_id,
+                    channel="metadata",
+                    start_utc="N/A",
+                    end_utc="N/A",
+                    issue="metadata_elev_mismatch",
+                    action="investigate",
+                    note=(
+                        f"GPS median altitude {med_alt:.1f} m differs by "
+                        f"{alt_diff:+.1f} m from stations.csv ({meta.elevation_m} m)"
+                    ),
+                )
+            )
+    shift_segments: List[Tuple[datetime, datetime, datetime, int]] = []
+    i = 0
+    while i < len(rmc_obs):
+        if abs(rmc_obs[i][1]) <= 60:
+            i += 1
+            continue
+        run_start = i
+        base_diff = rmc_obs[i][1]
+        j = i + 1
+        while j < len(rmc_obs) and abs(rmc_obs[j][1]) > 60 and abs(rmc_obs[j][1] - base_diff) <= 120:
+            j += 1
+        if j - run_start >= 2:
+            med_diff = int(round(statistics.median(x[1] for x in rmc_obs[run_start:j])))
+            nearest_min = round(med_diff / 60) * 60
+            if abs(med_diff - nearest_min) <= 5:
+                med_diff = nearest_min
+            prev_ok_ts = rmc_obs[run_start - 1][0] if run_start > 0 else datetime.min
+            first_bad_ts = rmc_obs[run_start][0]
+            last_bad_ts = rmc_obs[j - 1][0]
+            shift_segments.append((prev_ok_ts, first_bad_ts, last_bad_ts, med_diff))
+            flags.append(
+                Flag(
+                    station_id=meta.station_id,
+                    channel="timestamp_utc",
+                    start_utc=fmt_ts(first_bad_ts - timedelta(seconds=med_diff)),
+                    end_utc=fmt_ts(last_bad_ts - timedelta(seconds=med_diff)),
+                    issue="clock_offset_vs_gps",
+                    action="correct",
+                    note=(
+                        f"logger - GPS_UTC ~{med_diff:+d}s across {j - run_start} "
+                        f"valid $GPRMC fixes (logger range {fmt_ts(first_bad_ts)} to {fmt_ts(last_bad_ts)})"
+                    ),
+                )
+            )
+        i = j
+    return flags, shift_segments
+def load_and_align_csv(
+    meta: StationMeta,
+    csv_path: Path,
+    shift_segments: List[Tuple[datetime, datetime, datetime, int]],
+) -> Tuple[List[Record], List[Flag]]:
+    """Load station CSV, flag raw duplicates/order issues, and align to UTC in memory."""
+    flags: List[Flag] = []
+    raw_rows: List[Record] = []
+    with csv_path.open(newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        if not reader.fieldnames or not REQUIRED_DATA_COLS.issubset(reader.fieldnames):
+            raise ValueError(
+                f"{csv_path.name} missing required columns: {sorted(REQUIRED_DATA_COLS)}"
+            )
+        for line_no, row in enumerate(reader, 2):
+            ts_s = row["timestamp_utc"].strip()
+            try:
+                raw_dt = datetime.strptime(ts_s, "%Y-%m-%d %H:%M")
+            except ValueError:
+                flags.append(
+                    Flag(
+                        station_id=meta.station_id,
+                        channel="timestamp_utc",
+                        start_utc=ts_s or "N/A",
+                        end_utc=ts_s or "N/A",
+                        issue="invalid_timestamp_format",
+                        action="exclude",
+                        note=f"Unparseable timestamp at line {line_no}",
+                    )
+                )
+                continue
+            raw_rows.append(
+                Record(
+                    line_no=line_no,
+                    raw_ts=raw_dt,
+                    utc_ts=raw_dt,
+                    temp_c=parse_float(row["temp_c"]),
+                    rh_pct=parse_float(row["rh_pct"]),
+                    pressure_hpa=parse_float(row["pressure_hpa"]),
+                    wind_kmh=parse_float(row["wind_kmh"]),
+                    wind_dir_deg=parse_float(row["wind_dir_deg"]),
+                    rain_mm=parse_float(row["rain_mm"]),
+                    ghi_wm2=parse_float(row["ghi_wm2"]),
+                )
+            )
+    if not raw_rows:
+        return [], flags
+    row_offsets = [0] * len(raw_rows)
+    for prev_ok_ts, first_bad_ts, last_bad_ts, med_diff in shift_segments:
+        end_bound = last_bad_ts + timedelta(hours=1)
+        prev_bound = (
+            prev_ok_ts - timedelta(minutes=meta.interval_min)
+            if prev_ok_ts != datetime.min
+            else datetime.min
+        )
+        start_idx = None
+        for idx in range(1, len(raw_rows)):
+            if raw_rows[idx].raw_ts <= raw_rows[idx - 1].raw_ts:
+                if (
+                    prev_bound <= raw_rows[idx - 1].raw_ts <= prev_ok_ts + timedelta(hours=1)
+                    and first_bad_ts - timedelta(hours=2) <= raw_rows[idx].raw_ts <= first_bad_ts
+                ):
+                    start_idx = idx
+                    break
+        if start_idx is not None:
+            for idx in range(start_idx, len(raw_rows)):
+                if raw_rows[idx].raw_ts <= end_bound:
+                    row_offsets[idx] = med_diff
+        else:
+            for idx, rec in enumerate(raw_rows):
+                if first_bad_ts <= rec.raw_ts <= end_bound:
+                    row_offsets[idx] = med_diff
+    for rec, off_s in zip(raw_rows, row_offsets):
+        if off_s != 0:
+            rec.utc_ts = rec.raw_ts - timedelta(seconds=off_s)
+    by_utc: Dict[datetime, List[Record]] = defaultdict(list)
+    for rec in raw_rows:
+        by_utc[rec.utc_ts].append(rec)
+    identical_dups: List[datetime] = []
+    differing_dups: List[datetime] = []
+    for ts, recs in sorted(by_utc.items()):
+        if len(recs) > 1:
+            sig0 = (
+                recs[0].temp_c,
+                recs[0].rh_pct,
+                recs[0].pressure_hpa,
+                recs[0].wind_kmh,
+                recs[0].wind_dir_deg,
+                recs[0].rain_mm,
+                recs[0].ghi_wm2,
+            )
+            if all(
+                (r.temp_c, r.rh_pct, r.pressure_hpa, r.wind_kmh, r.wind_dir_deg, r.rain_mm, r.ghi_wm2)
+                == sig0
+                for r in recs[1:]
+            ):
+                identical_dups.append(ts)
+            else:
+                differing_dups.append(ts)
+    step = timedelta(minutes=meta.interval_min)
+    for ts_list, issue, action, desc in [
+        (identical_dups, "duplicate_timestamps_identical", "exclude", "identical duplicate rows"),
+        (differing_dups, "duplicate_timestamps_differing", "investigate", "conflicting duplicate rows"),
+    ]:
+        if ts_list:
+            for s, e, cnt in group_contiguous_times(ts_list, step):
+                flags.append(
+                    Flag(
+                        station_id=meta.station_id,
+                        channel="all",
+                        start_utc=fmt_ts(s),
+                        end_utc=fmt_ts(e),
+                        issue=issue,
+                        action=action,
+                        note=f"{cnt} {desc}",
+                    )
+                )
+    deduped: List[Record] = [recs[0] for _, recs in sorted(by_utc.items())]
+    return deduped, flags
+def group_contiguous_times(
+    times: List[datetime], step: timedelta
+) -> List[Tuple[datetime, datetime, int]]:
+    if not times:
+        return []
+    times = sorted(times)
+    spans: List[Tuple[datetime, datetime, int]] = []
+    s = p = times[0]
+    cnt = 1
+    for t in times[1:]:
+        if t - p == step:
+            p = t
+            cnt += 1
+        else:
+            spans.append((s, p, cnt))
+            s = p = t
+            cnt = 1
+    spans.append((s, p, cnt))
+    return spans
+def check_single_station(
+    meta: StationMeta,
+    rows: List[Record],
+    global_min: datetime,
+    global_max: datetime,
+    peer_by_ts: Dict[datetime, List[Tuple[StationMeta, Record]]],
+) -> List[Flag]:
+    """Run completeness, physical range, sentinel spike, nighttime GHI, and flatline checks."""
+    flags: List[Flag] = []
+    step = timedelta(minutes=meta.interval_min)
+    present = {r.utc_ts for r in rows}
+    start_grid = max(global_min, meta.installed)
+    missing: List[datetime] = []
+    cur = start_grid
+    while cur <= global_max:
+        if cur not in present:
+            missing.append(cur)
+        cur += step
+    for s, e, cnt in group_contiguous_times(missing, step):
+        flags.append(
+            Flag(
+                station_id=meta.station_id,
+                channel="all",
+                start_utc=fmt_ts(s),
+                end_utc=fmt_ts(e),
+                issue="missing_intervals",
+                action="exclude",
+                note=f"{cnt} missing {meta.interval_min}-min intervals",
+            )
+        )
+    if not rows:
+        return flags
+    def flag_spans(bad_times: List[datetime], channel: str, issue: str, note_prefix: str) -> None:
+        for s, e, cnt in group_contiguous_times(bad_times, step):
+            flags.append(
+                Flag(
+                    station_id=meta.station_id,
+                    channel=channel,
+                    start_utc=fmt_ts(s),
+                    end_utc=fmt_ts(e),
+                    issue=issue,
+                    action="exclude",
+                    note=f"{note_prefix} ({cnt} interval{'s' if cnt > 1 else ''})",
+                )
+            )
+    flag_spans(
+        [r.utc_ts for r in rows if r.temp_c is not None and (r.temp_c < -50.0 or r.temp_c > 55.0)],
+        "temp_c",
+        "out_of_range",
+        "temp_c outside [-50, 55] C",
+    )
+    flag_spans(
+        [r.utc_ts for r in rows if r.rh_pct is not None and r.rh_pct < 0.0],
+        "rh_pct",
+        "out_of_range",
+        "rh_pct < 0%",
+    )
+    flag_spans(
+        [r.utc_ts for r in rows if r.pressure_hpa is not None and (r.pressure_hpa < 500.0 or r.pressure_hpa > 1050.0)],
+        "pressure_hpa",
+        "out_of_range",
+        "pressure_hpa outside [500, 1050] hPa",
+    )
+    flag_spans(
+        [r.utc_ts for r in rows if r.wind_kmh is not None and (r.wind_kmh < 0.0 or r.wind_kmh > 200.0)],
+        "wind_kmh",
+        "out_of_range",
+        "wind_kmh outside [0, 200] km/h",
+    )
+    flag_spans(
+        [r.utc_ts for r in rows if r.wind_dir_deg is not None and (r.wind_dir_deg < 0.0 or r.wind_dir_deg > 360.0)],
+        "wind_dir_deg",
+        "out_of_range",
+        "wind_dir_deg outside [0, 360] deg",
+    )
+    flag_spans(
+        [
+            r.utc_ts
+            for r in rows
+            if r.rain_mm is not None
+            and (r.rain_mm < 0.0 or abs(r.rain_mm / 0.2 - round(r.rain_mm / 0.2)) > 1e-6)
+        ],
+        "rain_mm",
+        "invalid_rain_value",
+        "rain_mm negative or not a 0.2 mm multiple",
+    )
+    flag_spans(
+        [r.utc_ts for r in rows if r.ghi_wm2 is not None and (r.ghi_wm2 < 0.0 or r.ghi_wm2 > 1361.0)],
+        "ghi_wm2",
+        "out_of_range",
+        "ghi_wm2 outside [0, 1361] W/m2",
+    )
+    for i in range(1, len(rows) - 1):
+        r0, r1, r2 = rows[i - 1], rows[i], rows[i + 1]
+        if (
+            r1.utc_ts - r0.utc_ts == step
+            and r2.utc_ts - r1.utc_ts == step
+            and None not in (r0.temp_c, r1.temp_c, r2.temp_c)
+            and -50.0 <= r1.temp_c <= 55.0  # type: ignore[operator]
+        ):
+            d1 = r1.temp_c - r0.temp_c  # type: ignore[operator]
+            d2 = r2.temp_c - r1.temp_c  # type: ignore[operator]
+            if abs(d1) >= 20.0 and abs(d2) >= 20.0 and d1 * d2 < 0:
+                flags.append(
+                    Flag(
+                        station_id=meta.station_id,
+                        channel="temp_c",
+                        start_utc=fmt_ts(r1.utc_ts),
+                        end_utc=fmt_ts(r1.utc_ts),
+                        issue="temp_spike_sentinel",
+                        action="exclude",
+                        note=f"Isolated spike {r1.temp_c:.1f} C (neighbors {r0.temp_c:.1f}, {r2.temp_c:.1f} C)",
+                    )
+                )
+    night_ghi = [
+        r.utc_ts
+        for r in rows
+        if r.ghi_wm2 is not None
+        and r.ghi_wm2 > 20.0
+        and solar_elevation_deg(meta.lat, meta.lon, r.utc_ts) < -5.0
+    ]
+    for s, e, cnt in group_contiguous_times(night_ghi, step):
+        if cnt >= 2:
+            flags.append(
+                Flag(
+                    station_id=meta.station_id,
+                    channel="ghi_wm2",
+                    start_utc=fmt_ts(s),
+                    end_utc=fmt_ts(e),
+                    issue="ghi_nighttime_nonzero",
+                    action="investigate",
+                    note=f"ghi_wm2 > 20 W/m2 while solar elevation < -5 deg ({cnt} intervals)",
+                )
+            )
+    for chan, min_steps in [("temp_c", 18), ("pressure_hpa", 18)]:
+        i = 0
+        while i < len(rows):
+            val = getattr(rows[i], chan)
+            if val is None:
+                i += 1
+                continue
+            j = i + 1
+            while j < len(rows) and getattr(rows[j], chan) == val and rows[j].utc_ts - rows[j - 1].utc_ts == step:
+                j += 1
+            if j - i >= min_steps:
+                flags.append(
+                    Flag(
+                        station_id=meta.station_id,
+                        channel=chan,
+                        start_utc=fmt_ts(rows[i].utc_ts),
+                        end_utc=fmt_ts(rows[j - 1].utc_ts),
+                        issue="flatline_sensor",
+                        action="exclude",
+                        note=f"{chan} stuck at {val} for {j - i} consecutive intervals",
+                    )
+                )
+            i = j
+    i = 0
+    while i < len(rows):
+        val = rows[i].wind_kmh
+        if val is None:
+            i += 1
+            continue
+        j = i + 1
+        while j < len(rows) and rows[j].wind_kmh == val and rows[j].utc_ts - rows[j - 1].utc_ts == step:
+            j += 1
+        run_len = j - i
+        if val > 0.0 and run_len >= 12:
+            flags.append(
+                Flag(
+                    station_id=meta.station_id,
+                    channel="wind_kmh",
+                    start_utc=fmt_ts(rows[i].utc_ts),
+                    end_utc=fmt_ts(rows[j - 1].utc_ts),
+                    issue="flatline_sensor",
+                    action="exclude",
+                    note=f"wind_kmh stuck at {val} km/h for {run_len} intervals",
+                )
+            )
+        elif val == 0.0 and run_len >= 36:
+            peer_winds = [
+                pr.wind_kmh
+                for r in rows[i:j]
+                for pm, pr in peer_by_ts.get(r.utc_ts, [])
+                if pm.station_id != meta.station_id and pr.wind_kmh is not None
+            ]
+            if peer_winds and statistics.median(peer_winds) > 5.0:
+                flags.append(
+                    Flag(
+                        station_id=meta.station_id,
+                        channel="wind_kmh",
+                        start_utc=fmt_ts(rows[i].utc_ts),
+                        end_utc=fmt_ts(rows[j - 1].utc_ts),
+                        issue="flatline_zero_wind",
+                        action="exclude",
+                        note=f"wind_kmh = 0.0 for {run_len} intervals while peer median > 5 km/h",
+                    )
+                )
+        i = j
+    i = 0
+    while i < len(rows):
+        wdir = rows[i].wind_dir_deg
+        wspd = rows[i].wind_kmh
+        if wdir is None or wspd is None or wspd <= 2.0:
+            i += 1
+            continue
+        j = i + 1
+        while (
+            j < len(rows)
+            and rows[j].wind_dir_deg == wdir
+            and rows[j].wind_kmh is not None
+            and rows[j].wind_kmh > 2.0
+            and rows[j].utc_ts - rows[j - 1].utc_ts == step
+        ):
+            j += 1
+        if j - i >= 18:
+            flags.append(
+                Flag(
+                    station_id=meta.station_id,
+                    channel="wind_dir_deg",
+                    start_utc=fmt_ts(rows[i].utc_ts),
+                    end_utc=fmt_ts(rows[j - 1].utc_ts),
+                    issue="flatline_sensor",
+                    action="exclude",
+                    note=f"wind_dir_deg stuck at {wdir} deg for {j - i} intervals while wind > 2 km/h",
+                )
+            )
+        i = j
+    rh_bad_idx = set()
+    i = 0
+    while i < len(rows):
+        rh = rows[i].rh_pct
+        if rh is not None and rh > 100.0:
+            j = i + 1
+            while j < len(rows) and rows[j].rh_pct is not None and rows[j].rh_pct >= 100.0:
+                j += 1
+            start_i = i
+            while start_i > 0 and rows[start_i - 1].rh_pct == 100.0 and rows[start_i].utc_ts - rows[start_i - 1].utc_ts == step:
+                start_i -= 1
+            for k in range(start_i, j):
+                rh_bad_idx.add(k)
+            i = j
+        else:
+            i += 1
+    i = 0
+    while i < len(rows):
+        if rows[i].rh_pct is not None and rows[i].rh_pct >= 99.5:
+            j = i + 1
+            while j < len(rows) and rows[j].rh_pct is not None and rows[j].rh_pct >= 99.5 and rows[j].utc_ts - rows[j - 1].utc_ts == step:
+                j += 1
+            if j - i >= 12:
+                dry_sun = 0
+                for r in rows[i:j]:
+                    if r.ghi_wm2 is not None and r.ghi_wm2 > 300.0:
+                        prh = [
+                            pr.rh_pct
+                            for pm, pr in peer_by_ts.get(r.utc_ts, [])
+                            if pm.station_id != meta.station_id and pr.rh_pct is not None
+                        ]
+                        if prh and statistics.median(prh) < 75.0:
+                            dry_sun += 1
+                if dry_sun >= 3:
+                    for k in range(i, j):
+                        rh_bad_idx.add(k)
+            i = j
+        else:
+            i += 1
+    if rh_bad_idx:
+        bad_times = [rows[k].utc_ts for k in sorted(rh_bad_idx)]
+        for s, e, cnt in group_contiguous_times(bad_times, step):
+            vals = [r.rh_pct for r in rows if s <= r.utc_ts <= e and r.rh_pct is not None]
+            flags.append(
+                Flag(
+                    station_id=meta.station_id,
+                    channel="rh_pct",
+                    start_utc=fmt_ts(s),
+                    end_utc=fmt_ts(e),
+                    issue="rh_stuck_saturated",
+                    action="exclude",
+                    note=f"rh_pct saturated/out-of-range ({min(vals):.0f}-{max(vals):.0f}%, {cnt} intervals)",
+                )
+            )
+    return flags
+def check_cross_station(
+    stations: Dict[str, StationMeta],
+    all_rows: Dict[str, List[Record]],
+    peer_by_ts: Dict[datetime, List[Tuple[StationMeta, Record]]],
+) -> List[Flag]:
+    """Run peer-referenced checks for pressure, wind scaling, daytime temp drift, and rain."""
+    flags: List[Flag] = []
+    if len(stations) < 3:
+        return flags
+    all_dates = sorted({r.utc_ts.date() for rows in all_rows.values() for r in rows})
+    for sid, meta in sorted(stations.items()):
+        rows = all_rows[sid]
+        if not rows:
+            continue
+        step = timedelta(minutes=meta.interval_min)
+        row_by_ts = {r.utc_ts: r for r in rows}
+        p_res: List[Tuple[datetime, float, float]] = []
+        for r in rows:
+            if r.pressure_hpa is None:
+                continue
+            peers = [
+                pr.pressure_hpa - std_pressure_hpa(pm.elevation_m)
+                for pm, pr in peer_by_ts.get(r.utc_ts, [])
+                if pm.station_id != sid and pr.pressure_hpa is not None
+            ]
+            if len(peers) >= 2:
+                peer_med = statistics.median(peers)
+                res = (r.pressure_hpa - std_pressure_hpa(meta.elevation_m)) - peer_med
+                p_res.append((r.utc_ts, res, peer_med))
+        step_found = False
+        idx = 1
+        while idx < len(p_res):
+            t0, r0, pm0 = p_res[idx - 1]
+            t1, r1, pm1 = p_res[idx]
+            if t1 - t0 == step and abs(r1 - r0) >= 3.0 and abs(pm1 - pm0) < 1.0:
+                pre_vals = [x[1] for x in p_res if t1 - timedelta(hours=24) <= x[0] < t1]
+                post_vals = [x[1] for x in p_res if t1 <= x[0] <= t1 + timedelta(hours=24)]
+                if len(pre_vals) >= 12 and len(post_vals) >= 12:
+                    pre_m = statistics.median(pre_vals)
+                    post_m = statistics.median(post_vals)
+                    if abs(post_m - pre_m) >= 2.5:
+                        step_found = True
+                        flags.append(
+                            Flag(
+                                station_id=sid,
+                                channel="pressure_hpa",
+                                start_utc=fmt_ts(t1),
+                                end_utc=fmt_ts(p_res[-1][0]),
+                                issue="pressure_step_offset",
+                                action="correct",
+                                note=(
+                                    f"Step jump of {r1 - r0:+.1f} hPa vs peers; 24h residual "
+                                    f"median shifted {pre_m:+.2f} -> {post_m:+.2f} hPa"
+                                ),
+                            )
+                        )
+                        break
+            idx += 1
+        if not step_found and p_res:
+            med_res = statistics.median(x[1] for x in p_res)
+            if abs(med_res) >= 5.0:
+                flags.append(
+                    Flag(
+                        station_id=sid,
+                        channel="pressure_hpa",
+                        start_utc=fmt_ts(p_res[0][0]),
+                        end_utc=fmt_ts(p_res[-1][0]),
+                        issue="pressure_baseline_mismatch",
+                        action="investigate",
+                        note=f"Elevation-adjusted pressure residual median {med_res:+.2f} hPa vs peers",
+                    )
+                )
+        daily_ratios: List[Tuple[datetime, List[float]]] = []
+        for d in all_dates:
+            ratios: List[float] = []
+            for r in rows:
+                if r.utc_ts.date() != d or r.wind_kmh is None:
+                    continue
+                pw = [
+                    pr.wind_kmh
+                    for pm, pr in peer_by_ts.get(r.utc_ts, [])
+                    if pm.station_id != sid and pr.wind_kmh is not None
+                ]
+                if len(pw) >= 2:
+                    pm_w = statistics.median(pw)
+                    if pm_w >= 5.0:
+                        ratios.append(r.wind_kmh / pm_w)
+            if len(ratios) >= 12:
+                daily_ratios.append((datetime(d.year, d.month, d.day), ratios))
+        if len(daily_ratios) >= 6:
+            best_score = 0.0
+            best_split: Optional[Tuple[int, float, float]] = None
+            for k in range(3, len(daily_ratios) - 2):
+                pre_r = [v for _, lst in daily_ratios[:k] for v in lst]
+                post_r = [v for _, lst in daily_ratios[k:] for v in lst]
+                if not pre_r or not post_r:
+                    continue
+                m_pre = statistics.median(pre_r)
+                m_post = statistics.median(post_r)
+                if m_pre > 0 and m_post > 0:
+                    fold = max(m_post / m_pre, m_pre / m_post)
+                    if fold >= 2.0:
+                        score = abs(math.log2(m_post / m_pre))
+                        if score > best_score:
+                            best_score = score
+                            best_split = (k, m_pre, m_post)
+            if best_split is not None:
+                k, m_pre, m_post = best_split
+                split_day = daily_ratios[k][0]
+                window_start = split_day - timedelta(hours=12)
+                window_end = split_day + timedelta(hours=24)
+                exact_start = split_day
+                mid_thresh = math.sqrt(m_pre * m_post)
+                cand = [
+                    (r.utc_ts, r.wind_kmh / statistics.median(pw))
+                    for r in rows
+                    if window_start <= r.utc_ts <= window_end
+                    and r.wind_kmh is not None
+                    for pw in [[
+                        pr.wind_kmh
+                        for pm, pr in peer_by_ts.get(r.utc_ts, [])
+                        if pm.station_id != sid and pr.wind_kmh is not None
+                    ]]
+                    if len(pw) >= 2 and statistics.median(pw) >= 5.0
+                ]
+                for idx_c in range(len(cand) - 3):
+                    tail = [c[1] for c in cand[idx_c : idx_c + 4]]
+                    if (m_post < m_pre and statistics.median(tail) <= mid_thresh) or (
+                        m_post > m_pre and statistics.median(tail) >= mid_thresh
+                    ):
+                        exact_start = cand[idx_c][0]
+                        break
+                flags.append(
+                    Flag(
+                        station_id=sid,
+                        channel="wind_kmh",
+                        start_utc=fmt_ts(exact_start),
+                        end_utc=fmt_ts(rows[-1].utc_ts),
+                        issue="wind_scale_shift",
+                        action="correct",
+                        note=(
+                            f"Wind ratio vs peers (>=5 km/h) shifted {m_pre:.3f} -> "
+                            f"{m_post:.3f} ({m_post / m_pre:.2f}x)"
+                        ),
+                    )
+                )
+        daily_day_t: Dict[datetime, float] = {}
+        daily_night_t: Dict[datetime, float] = {}
+        for d in all_dates:
+            day_res: List[float] = []
+            night_res: List[float] = []
+            for r in rows:
+                if r.utc_ts.date() != d or r.temp_c is None:
+                    continue
+                pt = [
+                    pr.temp_c - 0.0065 * (meta.elevation_m - pm.elevation_m)
+                    for pm, pr in peer_by_ts.get(r.utc_ts, [])
+                    if pm.station_id != sid and pr.temp_c is not None
+                ]
+                if len(pt) < 2:
+                    continue
+                res = r.temp_c - statistics.median(pt)
+                if r.ghi_wm2 is not None and r.ghi_wm2 > 500.0:
+                    day_res.append(res)
+                elif solar_elevation_deg(meta.lat, meta.lon, r.utc_ts) < 0.0:
+                    night_res.append(res)
+            dt_day = datetime(d.year, d.month, d.day)
+            if len(day_res) >= 6 and len(night_res) >= 6:
+                daily_day_t[dt_day] = statistics.median(day_res)
+                daily_night_t[dt_day] = statistics.median(night_res)
+        common_days = sorted(daily_day_t.keys())
+        if len(common_days) >= 10:
+            best_dt = 0.0
+            best_t_split: Optional[Tuple[int, float, float, float, float]] = None
+            for k in range(5, len(common_days) - 4):
+                d_pre = statistics.median(daily_day_t[x] for x in common_days[:k])
+                d_post = statistics.median(daily_day_t[x] for x in common_days[k:])
+                n_pre = statistics.median(daily_night_t[x] for x in common_days[:k])
+                n_post = statistics.median(daily_night_t[x] for x in common_days[k:])
+                if abs(n_post - n_pre) < 1.0 and abs(d_post - d_pre) >= 2.0:
+                    if abs(d_post - d_pre) > best_dt:
+                        best_dt = abs(d_post - d_pre)
+                        best_t_split = (k, d_pre, d_post, n_pre, n_post)
+            if best_t_split is not None:
+                k, d_pre, d_post, n_pre, n_post = best_t_split
+                flags.append(
+                    Flag(
+                        station_id=sid,
+                        channel="temp_c",
+                        start_utc=fmt_ts(common_days[k]),
+                        end_utc=fmt_ts(rows[-1].utc_ts),
+                        issue="temp_daytime_drift",
+                        action="investigate",
+                        note=(
+                            f"Daytime (GHI>500) residual shifted {d_pre:+.2f} -> {d_post:+.2f} C "
+                            f"while night residual stayed {n_pre:+.2f} -> {n_post:+.2f} C (uncertain)"
+                        ),
+                    )
+                )
+        dry_spikes: List[datetime] = []
+        for r in rows:
+            if r.rain_mm is not None and r.rain_mm >= 5.0:
+                if r.rh_pct is not None and r.rh_pct < 75.0:
+                    sunny = r.ghi_wm2 is not None and r.ghi_wm2 > 200.0
+                    peer_rain_near = any(
+                        pr.rain_mm is not None and pr.rain_mm > 0.0
+                        for offset_min in range(-180, 181, meta.interval_min)
+                        for pm, pr in peer_by_ts.get(r.utc_ts + timedelta(minutes=offset_min), [])
+                        if pm.station_id != sid
+                    )
+                    if sunny or not peer_rain_near:
+                        dry_spikes.append(r.utc_ts)
+        for s, e, cnt in group_contiguous_times(dry_spikes, step):
+            tot = sum(
+                row_by_ts[t].rain_mm or 0.0
+                for t in dry_spikes
+                if s <= t <= e
+            )
+            flags.append(
+                Flag(
+                    station_id=sid,
+                    channel="rain_mm",
+                    start_utc=fmt_ts(s),
+                    end_utc=fmt_ts(e),
+                    issue="rain_dry_spike",
+                    action="exclude",
+                    note=f"{tot:.1f} mm across {cnt} intervals while RH < 75% (likely spurious/cleaning tips)",
+                )
+            )
+        clog_days: List[datetime] = []
+        for i_d in range(len(all_dates) - 1):
+            d0, d1 = all_dates[i_d], all_dates[i_d + 1]
+            win_days = {d0, d1}
+            peer_totals: List[float] = []
+            for p_sid, p_rows in all_rows.items():
+                if p_sid == sid:
+                    continue
+                vals = [pr.rain_mm for pr in p_rows if pr.utc_ts.date() in win_days and pr.rain_mm is not None]
+                if vals:
+                    peer_totals.append(sum(vals))
+            if len(peer_totals) >= 2:
+                wet_peers = sum(1 for v in peer_totals if v >= 2.0)
+                if wet_peers / len(peer_totals) >= 0.75 and statistics.median(peer_totals) >= 10.0:
+                    st_rains = [r.rain_mm for r in rows if r.utc_ts.date() in win_days and r.rain_mm is not None]
+                    st_temps = [r.temp_c for r in rows if r.utc_ts.date() in win_days and r.temp_c is not None]
+                    if st_rains and sum(st_rains) == 0.0 and st_temps and statistics.mean(st_temps) > 2.0:
+                        clog_days.append(datetime(d0.year, d0.month, d0.day))
+                        clog_days.append(datetime(d1.year, d1.month, d1.day))
+        unique_clog = sorted(set(clog_days))
+        for s, e, cnt in group_contiguous_times(unique_clog, timedelta(days=1)):
+            e_end = e + timedelta(hours=23, minutes=60 - meta.interval_min)
+            flags.append(
+                Flag(
+                    station_id=sid,
+                    channel="rain_mm",
+                    start_utc=fmt_ts(s),
+                    end_utc=fmt_ts(min(e_end, rows[-1].utc_ts)),
+                    issue="rain_clog_suspected",
+                    action="exclude",
+                    note=f"0.0 mm across {cnt} day(s) during widespread peer rain (>=10 mm median) with mean T > 2 C",
+                )
+            )
+    return flags
+def run_checker(pack_dir: Path) -> List[Flag]:
+    stations = load_pack_metadata(pack_dir)
+    all_flags: List[Flag] = []
+    all_rows: Dict[str, List[Record]] = {}
+    for sid, meta in sorted(stations.items()):
+        gps_flags, shift_segments = inspect_gps(meta, pack_dir / "gps" / f"{sid}.nmea")
+        all_flags.extend(gps_flags)
+        rows, csv_flags = load_and_align_csv(meta, pack_dir / "data" / f"{sid}.csv", shift_segments)
+        all_flags.extend(csv_flags)
+        all_rows[sid] = rows
+    all_times = [r.utc_ts for rows in all_rows.values() for r in rows]
+    if not all_times:
+        return all_flags
+    global_min, global_max = min(all_times), max(all_times)
+    peer_by_ts: Dict[datetime, List[Tuple[StationMeta, Record]]] = defaultdict(list)
+    for sid, rows in all_rows.items():
+        meta = stations[sid]
+        for r in rows:
+            peer_by_ts[r.utc_ts].append((meta, r))
+    for sid, meta in sorted(stations.items()):
+        all_flags.extend(check_single_station(meta, all_rows[sid], global_min, global_max, peer_by_ts))
+    all_flags.extend(check_cross_station(stations, all_rows, peer_by_ts))
+    all_flags.sort(key=lambda fl: (fl.station_id, fl.start_utc, fl.channel, fl.issue))
+    return all_flags
+def write_flags(flags: List[Flag], out_path: Path) -> None:
+    with out_path.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(FLAG_COLUMNS)
+        for fl in flags:
+            writer.writerow(
+                [fl.station_id, fl.channel, fl.start_utc, fl.end_utc, fl.issue, fl.action, fl.note]
+            )
+def main(argv: Optional[List[str]] = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Check a Ridgeline weather-station data pack and write flags.csv in the current directory."
+    )
+    parser.add_argument("pack_dir", type=Path, help="Path to the extracted data-pack folder")
+    args = parser.parse_args(argv)
+    try:
+        flags = run_checker(args.pack_dir)
+    except (FileNotFoundError, ValueError, OSError) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 1
+    out_path = Path.cwd() / "flags.csv"
+    write_flags(flags, out_path)
+    print(f"Wrote {len(flags)} flag(s) to {out_path}")
+    return 0
+if __name__ == "__main__":
+    raise SystemExit(main())
+Run the checker. Show me the command you used and summarize the resulting flags. Check that the CSV has the required columns and that each note gives specific evidence. Point out any results that seem questionable or duplicate.
+
+If you find a problem in the code or output, explain it and propose a fix before changing the implementation.
+Command Used & Run Result
+
+Run from e:\Hetvi-VikaniAERON_SYSTEM:
+
+powershell
+python Python/Checker.py .
+
+Output:
+
+text
+Wrote 18 flag(s) to E:\Hetvi-VikaniAERON_SYSTEM\flags.csv
+
+Generated file: flags.csv (19 lines: header + 18 flags).
+
+Column & Evidence Check
+
+  
+Columns: Confirmed exact header station_id,channel,start_utc,end_utc,issue,action,note.
+
+  
+Summary of the 18 flags:
+  
+  
+
+  
+S02 (1 flag): pressure_hpa 2025-03-21 17:20–2025-04-11 23:50 — pressure_step_offset (correct): +6.6 hPa jump vs peers; 24h residual median shifted -0.51 -> +6.05 hPa.
+
+  
+S03 (5 flags): temp_c isolated -40.0 C spikes (03-05 14:20, 04-02 22:10, temp_spike_sentinel, exclude), out_of_range spikes (03-12 03:40, 04-08 09:50, exclude), and 481-step 6.5 C flatline (03-18 06:00–03-21 14:00, flatline_sensor, exclude).
+
+  
+S04 (3 flags): rain_mm rain_clog_suspected (03-28 00:00–03-31 23:50, exclude), rain_dry_spike (04-02 16:10–16:30, 33.4 mm while RH < 75%, exclude), and temp_c temp_daytime_drift (04-07 00:00–04-11 23:50, investigate).
+
+  
+S05 (5 flags): 4 rh_pct rh_stuck_saturated runs across 03-07 12:00–03-11 00:00 (100–105%, exclude), plus metadata_coord_mismatch (20454 m vs stations.csv, investigate).
+
+  
+S06 (1 flag): timestamp_utc clock_offset_vs_gps (03-24 17:00–04-11 23:00, ~-21600s across 436 RMC fixes, correct).
+
+  
+S07 (1 flag): wind_kmh wind_scale_shift (03-26 14:30–04-11 23:50, ratio 0.968 -> 0.244, correct).
+
+  
+S08 (2 flags): missing_intervals (03-16 14:00–03-18 01:30, 214 intervals, exclude) and duplicate_timestamps_identical (04-05 00:00–23:50, 144 rows, exclude).
+
+  
+
+  
+Problems, Questionable Results, and Near-Duplicates Found
+
+  
+
+  
+
+Fragmented / near-duplicate flags on S05 rh_pct (flags.csv lines 11–14):
+
+
+  
+
+  
+What happened: S05 emitted 4 separate rh_stuck_saturated rows on 2025-03-07 (12:00–13:00, 13:20–15:00, 15:20–18:50, 19:10–03-11 00:00) because rh_pct briefly dipped to 99.0% for single 10-minute steps at 13:10, 15:10, and 19:00.
+
+  
+Proposed fix: Merge rh_stuck_saturated spans separated by <= 2 intervals (20 min) where rh_pct >= 98%, consolidating this into one clean span (2025-03-07 12:00–2025-03-11 00:00).
+
+  
+
+  
+
+  
+
+  
+
+Questionable date range on S04 rain_clog_suspected (2025-03-28–2025-03-31):
+
+
+  
+
+  
+What happened: Checking data/*.csv shows 2025-03-28 had 0.0 mm at all stations (S01–S05, S07, S08), yet 03-28 was flagged because the 48-hour sliding window {03-28, 03-29} added both d0 and d1 whenever the 2-day sum met >= 10 mm. Conversely, 2025-04-01 (when peers had 0.8–7.8 mm and S04 had 0.0 mm) was excluded.
+
+  
+Proposed fix: Only add a day d inside a qualifying wet window if peers actually recorded rain on day d itself (e.g., >= 75% of peers >= 0.4 mm or peer median >= 1.0 mm on that day), trimming leading/trailing dry days like 03-28.
+
+  
+
+  
+
+  
+
+  
+
+Imprecise start_utc / end_utc on S06 clock_offset_vs_gps (17:00–23:00 instead of 16:10–23:50):
+
+
+  
+
+  
+What happened: inspect_gps sets start_utc and end_utc from the hourly $GPRMC log lines (17:00–23:00), missing the first 50 minutes (16:10–16:50 UTC / logger 10:10–10:50) and last 50 minutes (23:10–23:50 UTC / logger 17:10–17:50) of the shifted CSV rows.
+
+  
+Proposed fix: Update the clock_offset_vs_gps flag's start_utc / end_utc in load_and_align_csv using the actual shifted CSV range (2025-03-24 16:10 to 2025-04-11 23:50 UTC).
+
+  
+
+  
+
+  
+
+  
+
+Questionable start_utc on S07 wind_scale_shift (2025-03-26 14:30):
+
+
+  
+
+  
+What happened: At 14:30, S07 was 5.2 km/h (matching S08=5.4), and didn't drop until 15:40 (0.3 km/h) / 18:30 (1.6 vs 5.1). Because peer_med_wind dipped below 5.0 km/h from 14:40–18:20, the 4-point lookahead median in cand pulled 14:30 in together with 18:30–19:00, stamping start_utc 1–4 hours early.
+
+  
+Proposed fix: In the exact_start refinement loop, also require cand[idx_c] itself to already cross mid_thresh (cand[idx_c][1] <= mid_thresh when m_post < m_pre), so normal pre-calm points like 14:30 are never selected.
+
+  
+
+  
+
+  
+
+  
+
+Late split date on S04 temp_daytime_drift (2025-04-07):
+
+
+  
+
+  
+What happened: Maximizing |d_post - d_pre| on a gradual ramp pushes the split to the minimum tail length (k = len - 5, 2025-04-07), mixing 3 weeks of partial drift into d_pre (+1.71 C).
+
+  
+Proposed fix: Use minimum sum-of-squared-errors (SSE) or early-baseline exceedance (>= +1.5 C over first-5-day median) to locate the regime shift closer to its actual onset.
+
+  
+
+  
+
+  
+
+  
+
+Weak note evidence on S03 out_of_range (lines 4 & 7) & minor cleanup:
+
+
+  
+
+  
+What happened: out_of_range notes say "temp_c outside [-50, 55] C (1 interval)" without citing the observed value (85.0 C). Also, Counter on line 15 of Checker.py is unused and the comment on line 1050 says T > 1 C while the code checks > 2.0.
+
+  
+Proposed fix: Include the observed min/max value in flag_spans notes (e.g., observed 85.0 C), remove the unused Counter import, and align the comment.
+
+  
+
+  
+
+  
+
+Let me know if you want me to apply these fixes to Checker.py and re-run it.
+
+Using the findings we verified, help me decide what belongs in a one-page network health report for the coordinator. The report needs to answer which data is suitable for the spring summary and which station should get the technician visit next week.
+
+First give me a concise outline with the recommendation, supporting evidence, caveats, and the specific first checks for the technician. Keep technical detail to what the coordinator needs to act. Don’t write unsupported claims.
+
+Here is a concise outline for a one-page coordinator health report covering the 6-week pack (2025-03-01 to 2025-04-11, S01–S08), strictly limited to verified findings.
+
+1. Executive Recommendation (Top Box)
+
+  
+Spring Summary Data: Do not publish the raw CSVs as-is. S01 is clean; S06 and S08 are usable after straightforward timestamp/duplicate fixes; S02 pressure and S07 wind require empirical calibration adjustments (or exclusion if uncalibrated adjustments are disallowed); specific faulty windows at S03, S04, S05, and S08 must be excluded.
+
+  
+Next Week's Technician Visit: Send the technician to S03 (Valley Library) first. It has an unlogged, intermittent temperature-sensor failure (including an 80-hour freeze and 85.0 °C / -40.0 °C error spikes, most recently on 2025-04-08) that permanently loses data while appearing "All good" to volunteers on 2025-04-09.
+  
+  
+
+  
+Secondary triage (no immediate technician trip needed if handled via quick follow-ups): ask S07 volunteers for the replacement anemometer model/pulse spec (or queue S07 next), have S06's fire-station contact switch the logger clock from local time back to UTC, check S05's street address against GPS, and schedule S02/S04 calibration & shield checks after S03.
+
+  
+
+  
+2. Data Suitability for the Spring Summary
+
+  
+Keep as-is:
+  
+  
+
+  
+S01 (all channels, full 6 weeks): complete, GPS-aligned (0–2 s).
+
+  
+All unaffected stations/channels/periods outside the exclusions and corrections below.
+
+  
+
+  
+Usable after deterministic cleanup (software fix):
+  
+  
+
+  
+S06 (all channels, 2025-03-24 16:10 UTC–2025-04-11 23:50 UTC): Add +6 hours (21,600 s, verified by 436 valid GPS $GPRMC fixes) to repair the post-reboot local-time shift and remove the resulting apparent overlap/end gap.
+
+  
+S08 (all channels, 2025-04-05): Drop the 144 identical duplicate rows appended after 2025-04-11 23:50.
+
+  
+S05 (stations.csv metadata): Confirm whether 39.57 (stations.csv) or 39.75395 (GPS, ~20.5 km north) is correct before mapping S05 spatially; weather readings are unaffected.
+
+  
+
+  
+Usable only with calibration adjustment (otherwise exclude):
+  
+  
+
+  
+S02 (pressure_hpa, 2025-03-21 17:20 UTC onward): Subtract the +6.6 hPa step jump (24h residual shifted -0.51 -> +6.05 hPa vs peers after uncalibrated board swap).
+
+  
+S07 (wind_kmh, 2025-03-26 afternoon onward): Scale by ~4× (wind ratio vs peers dropped 0.968 -> 0.244 after fitting a different-brand anemometer), or exclude post-03-26 wind until calibrated.
+
+  
+
+  
+Exclude from the spring summary:
+  
+  
+
+  
+S03 (temp_c): 4 single-step error spikes (-40.0 °C on 03-05 14:20, 04-02 22:10; 85.0 °C on 03-12 03:40, 04-08 09:50) and 481-interval 6.5 °C flatline (03-18 06:00–03-21 14:00).
+
+  
+S04 (rain_mm): 2025-03-29–04-01 (0.0 mm while peers recorded 26.8–43.6 mm) and 2025-04-02 16:10–16:30 (33.4 mm in 30 min during dry sunny weather, RH 28–32%).
+
+  
+S04 (temp_c, sunny daytime hours after 2025-03-15): Rising daytime warm bias (late-period GHI > 500 residual reached +5.25 °C vs peers while nighttime stayed +0.67 °C, peaking at 31.0 °C on 04-11).
+
+  
+S05 (rh_pct): 2025-03-07 12:00–2025-03-11 00:00 (stuck 100–105% across sunny days before dropping -97% at 03-11 00:10).
+
+  
+S08 (all channels): 2025-03-16 14:00–2025-03-18 01:30 UTC (214 missing intervals during SIM outage).
+
+  
+
+  
+3. Key Caveats & Uncertainties (What the Files Do Not Prove)
+
+  
+S04 daytime warming: Onset follows the 2025-03-15 white repainting of the fence/post, but reflected glare/airflow restriction is only a plausible link—not confirmed without inspecting the shield.
+
+  
+S07 wind multiplier: 0.244 / 0.968 gives an empirical ~4× ratio, but without the spare anemometer's datasheet, accuracy at very low speeds (< 5 km/h) or high gusts is unverified.
+
+  
+S02 pre-swap pressure: Pre-03-21 S02 pressure is ~0.8 hPa lower than expected vs. S05—within plausible synoptic gradient noise across sites, so we cannot confirm whether the original board had a small offset or the teacher simply compared station pressure to sea-level pressure.
+
+  
+S05 latitude (39.57 vs. 39.75395): Notice 39.75395 matches S04's GPS latitude; we cannot tell from the pack alone whether stations.csv has transposed digits (57/75) or S05's GPS log has a wrong value.
+
+  
+S08 outage (03-16–03-18): The SIM top-up timing matches the gap to the hour, but the files don't show whether the logger failed to record locally or the server export only captured uploaded records.
+
+  
+4. Specific First Checks for the Technician at S03 (Valley Library)
+
+  
+Inspect temperature probe & wiring harness: Check for loose/corroded terminals, moisture ingress, or intermittent open/short circuits on the temperature sensor line (consistent with -40.0 / 85.0 °C fault codes and bus lockups).
+
+  
+Verify logger power & bus stability: Check supply voltage/battery connections and read the logger's internal diagnostic/error log for 03-05, 03-12, 03-18–03-21, 04-02, and 04-08.
+
+  
+Swap/bench-test the temperature sensor: Compare live readings against a reference thermometer inside the radiation shield; replace the probe (and cable if needed) before leaving, and confirm readings update normally across multiple 10-minute cycles.
+
+  
+(If a quick second stop or remote check is added later:) At S07, photograph/record the replacement anemometer model and update the logger's pulse-per-km/h calibration factor; at S06, reset the logger clock to UTC and verify GPS auto-sync.
+
+  
+
+If this outline looks good, let me know whether you'd like me to write the final one-page report (for example as a Markdown file or formatted text) and whether you want S03 or S07 prioritized if your operational rules rank continuous wind bias above intermittent temperature failures.
+
+Please inspect the current workspace and continue the weather-station assignment from the files that are actually present. Look for the data pack, `Python/Checker.py`, and any existing `flags.csv`. Do not assume you have access to notes or files from another chat.
+
+Review the checker and its current output against the data and maintenance notes. Verify potential issues from the source files before changing code. The required `flags.csv` columns are `station_id`, `channel`, `start_utc`, `end_utc`, `issue`, `action`, and `note`. The `action` value must be `exclude`, `correct`, or `keep`.
+
+If the checker or its flags need changes, explain the specific evidence first, then make only supported fixes. Leave the source data unchanged. Run the checker on the pack, and summarize the command, how many flags it produced, and any judgment calls I still need to make. If a required file is missing or something cannot be verified, tell me clearly instead of guessing.
+
+I inspected the workspace (README.md, stations.csv, maintenance_log.md, data/S01.csv–S08.csv, gps/S01.nmea–S08.nmea), Checker.py, and the existing flags.csv. Note that there is still no separate assignment-brief document in the workspace, so validation is based strictly on the pack files and your stated flags.csv schema rules. No source data files were modified.
+
+1. Evidence-Backed Problems Found & Fixed in Checker.py
+
+  
+
+  
+
+Invalid action="investigate" values (flags.csv & Checker.py):
+
+
+  
+
+  
+Evidence: The previous flags.csv used action="investigate" on S04 (temp_daytime_drift) and S05 (metadata_coord_mismatch), and Checker.py also used "investigate" for metadata_elev_mismatch, duplicate_timestamps_differing, ghi_nighttime_nonzero, and pressure_baseline_mismatch.
+
+  
+Fix: Replaced all "investigate" actions with "correct" (metadata mismatches, pressure baseline), "exclude" (conflicting duplicates, nighttime GHI), or "keep" (S04 temp_daytime_drift flagged as a judgment call), and added validation in write_flags() enforcing VALID_ACTIONS = {"exclude", "correct", "keep"}.
+
+  
+
+  
+
+  
+
+  
+
+Dry day falsely included in S04 rain_clog_suspected (2025-03-28):
+
+
+  
+
+  
+Evidence: data/*.csv shows 2025-03-28 had 0.0 mm at S01, S02, S03, S04, S05, S07, and S08 (only S06 had 0.4 mm), yet the 48-hour window {2025-03-28, 2025-03-29} flagged both d0 and d1, pulling dry 03-28 into 2025-03-28–03-31.
+
+  
+Fix: Restricted clog_days to days inside a qualifying 48h wet event where peers actually rained (statistics.median(day_peer_totals) >= 1.0), moving S04's span to 2025-03-29 00:00–2025-03-31 23:50.
+
+  
+
+  
+
+  
+
+  
+
+Fragmented near-duplicate S05 rh_stuck_saturated flags (2025-03-07):
+
+
+  
+
+  
+Evidence: S05 emitted 4 separate rows on 2025-03-07 (12:00–13:00, 13:20–15:00, 15:20–18:50, 19:10–03-11 00:00) solely due to single 10-minute 99.0% dips at 13:10, 15:10, and 19:00.
+
+  
+Fix: Bridged <= 2-step gaps where rh_pct >= 98.0%, consolidating into one clean span: 2025-03-07 12:00–2025-03-11 00:00 (505 intervals, 99–105%).
+
+  
+
+  
+
+  
+
+  
+
+Imprecise S06 clock_offset_vs_gps boundaries (17:00–23:00 vs. 16:10–23:50):
+
+
+  
+
+  
+Evidence: S06.csv shifts at line 3411 (10:10 logger = 16:10 UTC) through the end of the file (17:50 logger = 23:50 UTC), whereas inspect_gps only reported the hourly $GPRMC bounds (17:00–23:00).
+
+  
+Fix: Updated clock_offset_vs_gps start_utc and end_utc from the actual shifted CSV rows (2025-03-24 16:10–2025-04-11 23:50 UTC).
+
+  
+
+  
+
+  
+
+  
+
+Early start_utc on S07 wind_scale_shift (2025-03-26 14:30):
+
+
+  
+
+  
+Evidence: At 2025-03-26 14:30, S07 was 5.2 km/h vs peer median 5.1 km/h (1.02×). The 4-point lookahead jumped across an afternoon calm (14:40–17:50) and stamped 14:30 alongside 18:00–18:20 (ratio 0.29–0.41×).
+
+  
+Fix: Required cand[idx_c] itself to cross mid_thresh, shifting start_utc to 2025-03-26 18:00 (S07 = 1.6 vs peer median 5.3 km/h).
+
+  
+
+  
+
+  
+
+  
+
+Tail-biased changepoint on S04 temp_daytime_drift (2025-04-07):
+
+
+  
+
+  
+Evidence: Maximizing |d_post - d_pre| pushed the split to k = len - 5 (2025-04-07), mixing prior drift into d_pre (+1.71 C).
+
+  
+Fix: Switched to minimum sum-of-squared-errors (SSE) 2-segment splitting, placing the shift at 2025-03-20 00:00–2025-04-11 23:50 (+0.67 -> +2.84 C daytime vs +0.83 -> +0.66 C nighttime).
+
+  
+
+  
+
+  
+
+  
+
+Missing observed values in out_of_range notes & minor cleanup:
+
+
+  
+
+  
+Evidence: S03 out_of_range notes omitted the 85.0 C value, and Counter on line 15 was unused.
+
+  
+Fix: Included observed value/range in flag_spans notes (e.g., observed 85), removed unused Counter, and aligned the T > 2 C comment.
+
+  
+
+  
+
+  
+2. Command Run & Summary of flags.csv
+
+Command run from e:\Hetvi-VikaniAERON_SYSTEM:
+
+powershell
+python Python/Checker.py .
+
+Output:
+
+text
+Wrote 15 flag(s) to E:\Hetvi-VikaniAERON_SYSTEM\flags.csv
+
+(Also verified via test_checker.py from a separate working directory: clean 3-station synthetic pack produced 0 flags with header-only flags.csv; missing folder and missing stations.csv exited 1 with stderr errors and no flags.csv.)
+
+Summary of the 15 flags in flags.csv (all action values in {exclude, correct, keep}):
+
+
+  
+S02 (1 flag): pressure_hpa 2025-03-21 17:20–04-11 23:50 (pressure_step_offset, correct) — +6.6 hPa step jump vs peers (24h residual -0.51 -> +6.05 hPa).
+
+  
+S03 (5 flags): temp_c -40.0 C spikes (03-05 14:20, 04-02 22:10, temp_spike_sentinel, exclude), 85 C out_of_range spikes (03-12 03:40, 04-08 09:50, exclude), and 481-interval 6.5 C flatline (03-18 06:00–03-21 14:00, flatline_sensor, exclude).
+
+  
+S04 (3 flags): temp_c 2025-03-20 00:00–04-11 23:50 (temp_daytime_drift, keep), rain_mm 2025-03-29 00:00–03-31 23:50 (rain_clog_suspected, exclude), and rain_mm 2025-04-02 16:10–16:30 (rain_dry_spike, exclude, 33.4 mm while RH < 75%).
+
+  
+S05 (2 flags): rh_pct 2025-03-07 12:00–03-11 00:00 (rh_stuck_saturated, exclude, 99–105% over 505 intervals) and metadata (metadata_coord_mismatch, correct, 20454 m discrepancy between 39.57 and GPS 39.75395).
+
+  
+S06 (1 flag): timestamp_utc 2025-03-24 16:10–04-11 23:50 (clock_offset_vs_gps, correct, ~-21600s across shifted CSV rows).
+
+  
+S07 (1 flag): wind_kmh 2025-03-26 18:00–04-11 23:50 (wind_scale_shift, correct, ratio 0.968 -> 0.244, 0.25x).
+
+  
+S08 (2 flags): all 2025-03-16 14:00–03-18 01:30 (missing_intervals, exclude, 214 intervals) and all 2025-04-05 00:00–23:50 (duplicate_timestamps_identical, exclude, 144 rows).
+
+  
+3. Judgment Calls You Still Need to Make
+
+  
+S04 daytime temperature drift (keep vs. exclude): Currently marked keep with a caveat because the pack files alone cannot prove whether the post-03-15 white repainting caused radiative heating or local microclimate warmed—if your spring analysis includes daytime peak temperatures (like S04 hitting 31.0 C on 04-11), decide whether to switch sunny hours (GHI > 500) after 03-15/03-20 to exclude.
+
+  
+S04 rain gauge clog tail (2025-04-01): Checker.py flags 03-29–03-31 (>= 10 mm 48h peer median), stopping before 2025-04-01 because {03-31, 04-01} had a lower peer median (~4.4 mm) even though S04 stayed 0.0 mm until the 04-02 cleaning dump (5/7 peers recorded 0.8–7.8 mm on 04-01). Decide whether to extend the rain_mm exclusion through 2025-04-02 16:00.
+
+  
+S02 pressure & S07 wind (correct vs. exclude): Both are marked correct, but without a barometer calibration sheet (S02) or replacement anemometer pulse constant (S07), any correction relies on empirical peer comparisons (-6.6 hPa for S02; ~4× for S07). Decide whether empirical adjustment is acceptable or whether those post-swap spans should be excluded.
+
+  
+S05 latitude discrepancy (39.57 vs. 39.75395): Both S04 and S05 GPS logs report 39.75395 latitude; verify Eastside Rec Centre's actual street address before updating stations.csv.
+
+  
+S07 exact swap minute (2025-03-26 15:40–18:00): Between 15:40 and 17:50 UTC, peer_med_wind was < 5 km/h and S07 briefly read 0.2–1.1 km/h; if excluding or scaling S07 wind, decide whether the boundary should start at 15:40 (when S07 dipped to 0.3) or 18:00 (when 0.30× ratio vs >=5 km/h peers is clear).
+
+  
+Please review the current `Python/Checker.py` and the existing `flags.csv` in this workspace. Use the weather data, GPS logs, and maintenance notes in the workspace to verify the relevant findings before changing anything. Leave all source data files unchanged.
+
+Apply these decisions:
+
+- **S02 pressure:** change the post-swap action to `exclude`. The pressure-board swap was uncalibrated, so don’t apply a peer-based correction as if it were confirmed.
+- **S07 wind:** change the post-replacement action to `exclude`. The peer comparison suggests a scale change, but the replacement anemometer’s calibration is unknown.
+- **S04 rain:** check S04 and nearby station readings from March 29 through April 2. Extend the suspected-clog exclusion through the last affected interval before the April 2 cleaning only if the data supports it. Keep the separate April 2 cleaning-related spike flag.
+- **S04 temperature:** keep the current `keep` action for now, but make the note clearly state that the sunny daytime readings may have a warm bias after March 15 and should be treated cautiously. Don’t mark the whole day and night period as excluded.
+- **S06 clock:** keep the correction action and state explicitly in the note that the affected logger timestamps should be shifted forward by six hours.
+- For any other `correct` action, make the note state the specific correction and its evidence. Keep actions limited to `exclude`, `correct`, or `keep`.
+
+After making supported changes, rerun the checker on the workspace data pack. Show me the final `flags.csv` and summarize the updated decisions. If the code cannot represent a decision accurately, explain the limitation before changing its behavior.
+
+I verified the source CSVs, GPS logs, and maintenance_log.md, updated Checker.py without modifying any source data files, and re-ran python Python/Checker.py . (exited 0, wrote 15 flags to flags.csv).
+
+Updated Decisions & Limitations
+
+  
+S02 pressure (exclude): Changed pressure_step_offset (and pressure_baseline_mismatch) to action="exclude" because the 2025-03-21 board swap was uncalibrated (+6.6 hPa step jump vs peers).
+
+  
+S07 wind (exclude): Changed wind_scale_shift to action="exclude" because the post-2025-03-26 replacement anemometer calibration is unknown (0.968 -> 0.244, 0.25x vs peers).
+
+  
+S04 rain (2025-03-29 00:00–2025-04-02 04:20 + separate 04-02 16:10–16:30 spike):
+  
+  
+
+  
+Verification: S04 stayed 0.0 mm on 2025-04-01 while 6/7 peers recorded 0.8–7.8 mm (mean T = 5.4 C), and during 2025-04-02 00:00–04:20 (6/7 peers rained in 00:00–03:00 with S04 mean T = 3.16 C, RH 66–88%, followed by S02 at 03:50 and S06 at 04:20 while S04 RH = 87%). Between 12:00 and 16:00 UTC, all 8 stations recorded 0.0 mm (S04 RH 30–47%).
+
+  
+Update: Extended rain_clog_suspected through 2025-04-02 04:20 (last humid multi-peer rain interval with mean T > 2 C before cleaning) while keeping the 2025-04-02 16:10–16:30 (33.4 mm) rain_dry_spike separate. (Note: scattered single 0.2 mm tips occurred at S06 05:20–10:50, S03 09:50, and S01 08:50–11:50 while S04 RH fell to 44–51%, so those isolated tips are not included.)
+
+  
+
+  
+S04 temperature (keep with sunny-daytime caution note) & limitation:
+  
+  
+
+  
+Update: Kept action="keep" and updated the note to state that sunny daytime (GHI > 500) readings show a possible warm bias (+0.67 -> +2.84 C vs peers) while nighttime readings stayed consistent (+0.83 -> +0.66 C), and should be treated cautiously.
+
+  
+Code/schema limitation: Checker.py stays general and does not read maintenance_log.md, so it cannot know about the March 15 repainting directly—its data-driven SSE split identifies 2025-03-20 because 03-15–03-18 showed small day - night divergence (0.57 vs 0.71 C on 03-15, 2.66 vs 2.36 C on 03-16). Also, span-level flags.csv (start_utc–end_utc) cannot mask only daytime GHI > 500 hours within a multi-week span, which is why action="keep" with the daytime caveat is used.
+
+  
+
+  
+S06 clock (correct): Kept action="correct" and updated the note to explicitly state: "Shift affected logger timestamps forward by 6 hours" (logger - GPS_UTC ~-21600s, logger 2025-03-24 10:10 to 2025-04-11 17:50).
+
+  
+Other correct action (S05 metadata): Updated metadata_coord_mismatch note to state the specific correction ("Update stations.csv coordinates to GPS median (39.75395, -104.89569) after confirming site address") and its evidence (differs by 20454 m from stations.csv (39.57, -104.8957)). All actions are strictly in {exclude, correct, keep}.
+
+  
+Final flags.csv (15 flags)
+csv
+station_id,channel,start_utc,end_utc,issue,action,note
+S02,pressure_hpa,2025-03-21 17:20,2025-04-11 23:50,pressure_step_offset,exclude,Step jump of +6.6 hPa vs peers (24h residual -0.51 -> +6.05 hPa); uncalibrated offset
+S03,temp_c,2025-03-05 14:20,2025-03-05 14:20,temp_spike_sentinel,exclude,"Isolated spike -40.0 C (neighbors -3.5, -3.1 C)"
+S03,temp_c,2025-03-12 03:40,2025-03-12 03:40,out_of_range,exclude,"temp_c outside [-50, 55] C; observed 85 (1 interval)"
+S03,temp_c,2025-03-18 06:00,2025-03-21 14:00,flatline_sensor,exclude,temp_c stuck at 6.5 for 481 consecutive intervals
+S03,temp_c,2025-04-02 22:10,2025-04-02 22:10,temp_spike_sentinel,exclude,"Isolated spike -40.0 C (neighbors 8.6, 8.6 C)"
+S03,temp_c,2025-04-08 09:50,2025-04-08 09:50,out_of_range,exclude,"temp_c outside [-50, 55] C; observed 85 (1 interval)"
+S04,temp_c,2025-03-20 00:00,2025-04-11 23:50,temp_daytime_drift,keep,Sunny daytime (GHI>500) readings show a possible warm bias after 2025-03-20 (+0.67 -> +2.84 C) while nighttime stayed consistent (+0.83 -> +0.66 C); treat sunny daytime readings cautiously
+S04,rain_mm,2025-03-29 00:00,2025-04-02 04:20,rain_clog_suspected,exclude,0.0 mm from 2025-03-29 00:00 to 2025-04-02 04:20 while peers recorded widespread rain (mean T > 2 C)
+S04,rain_mm,2025-04-02 16:10,2025-04-02 16:30,rain_dry_spike,exclude,33.4 mm across 3 intervals while RH < 75% (likely spurious/cleaning tips)
+S05,rh_pct,2025-03-07 12:00,2025-03-11 00:00,rh_stuck_saturated,exclude,"rh_pct saturated/out-of-range (99-105%, 505 intervals)"
+S05,metadata,N/A,N/A,metadata_coord_mismatch,correct,"Update stations.csv coordinates to GPS median (39.75395, -104.89569) after confirming site address (differs by 20454 m from stations.csv (39.57, -104.8957))"
+S06,timestamp_utc,2025-03-24 16:10,2025-04-11 23:50,clock_offset_vs_gps,correct,"Shift affected logger timestamps forward by 6 hours (logger - GPS_UTC ~-21600s across shifted CSV rows, logger 2025-03-24 10:10 to 2025-04-11 17:50)"
+S07,wind_kmh,2025-03-26 18:00,2025-04-11 23:50,wind_scale_shift,exclude,Wind ratio vs peers (>=5 km/h) shifted 0.968 -> 0.244 (0.25x); replacement calibration unknown
+S08,all,2025-03-16 14:00,2025-03-18 01:30,missing_intervals,exclude,214 missing 10-min intervals
+S08,all,2025-04-05 00:00,2025-04-05 23:50,duplicate_timestamps_identical,exclude,144 identical duplicate rows
+Using the current `flags.csv`, checker results, and files in this workspace, draft the text for a one-page network health report for the weather-network coordinator. Do not assume you can see notes from another chat.
+
+Answer these questions clearly:
+1. Which data is suitable for the spring summary, and which station, channel, and time periods should be excluded or corrected?
+2. Where should the technician go next week, what should they check first during the one-hour visit, and why is that station a higher priority than the runner-up?
+
+Use plain language and only evidence that appears in the workspace. Include the S04 daytime temperature caveat and the unresolved S05 location discrepancy. Keep recommendations consistent with the current `flags.csv`; don’t describe a correction as completed if it is still pending. Don’t invent findings or write `DECISIONS.md`.
+
+Return only a clean report draft with a title, date range, recommendation, data-use summary, and short caveats/next steps. I’ll review it and create the final Word document and PDF.
+Ridgeline Schools Weather Network — Health & Data Readiness Report
+
+Data Period Reviewed: March 1 – April 11, 2025 (UTC) — 8 Stations (S01–S08)
+
+  Prepared For: Weather-Network Coordinator
+
+1. Executive Recommendation
+
+  
+Spring Summary Readiness: Most of the 6-week dataset is usable, but do not publish the raw CSV exports without applying the exclusions and pending corrections in flags.csv. Station S01 is ready as-is; S06 and S08 require pending timestamp/duplicate cleanup; S02 post-swap pressure, S07 post-swap wind, and specific fault windows at S03, S04, and S05 must be excluded.
+
+  
+Technician Visit Next Week (1 Hour): Send the technician to S03 (Valley Library).
+  
+  
+
+  
+Why S03 over the runner-up (S07, Riverbend Farm): S03 has an unlogged, ongoing temperature-sensor hardware fault (error spikes of -40.0 °C and 85 °C plus an 80-hour freeze at 6.5 °C, with the latest spike on April 8) that permanently loses temperature data and was missed during the April 9 volunteer check ("Routine check. All good."). At runner-up S07, the different-brand replacement anemometer is spinning steadily and reading ~0.25× of neighboring stations; a volunteer can first check the sensor brand/model on the mast or spares box before a calibration update or swap is scheduled. By contrast, S03's intermittent failure cannot be corrected in software or checked remotely.
+
+  
+
+  
+2. Data Suitability for the Spring Summary
+
+  
+Suitable as-is: S01 (Saddle Ridge Hut) across all channels and dates, plus all unaffected stations, channels, and intervals not listed below.
+
+  
+Pending corrections required before use (correct):
+  
+  
+
+  
+S06 (South Hills Fire Station) — timestamp_utc (2025-03-24 16:10 to 2025-04-11 23:50 UTC): Logger timestamps from 2025-03-24 10:10 through 2025-04-11 17:50 (following the March 24 battery swap/reboot) are running 6 hours behind GPS UTC (logger - GPS_UTC ~-21,600 s). Shift these affected logger timestamps forward by 6 hours before including S06 in the summary; this correction is still pending.
+
+  
+S05 (Eastside Rec Centre) — stations.csv location (metadata): stations.csv lists (39.57, -104.8957), whereas the GPS log median is (39.75395, -104.89569)—a 20,454 m (~20.5 km) discrepancy. Weather measurements are usable, but do not map S05 spatially until the street address is verified and stations.csv is corrected; this correction is still pending.
+
+  
+
+  
+Must be excluded from the spring summary (exclude):
+  
+  
+
+  
+S02 (North Mesa School) — pressure_hpa (2025-03-21 17:20 to 2025-04-11 23:50 UTC): Jumps +6.6 hPa vs. peers (24 h residual -0.51 -> +6.05 hPa) after the uncalibrated March 21 board swap. Exclude rather than estimating a correction from neighbors.
+
+  
+S03 (Valley Library) — temp_c: Exclude four single-interval spikes (-40.0 °C at 03-05 14:20, 04-02 22:10; 85 °C at 03-12 03:40, 04-08 09:50) and the 481-interval 6.5 °C flatline (2025-03-18 06:00 to 2025-03-21 14:00 UTC).
+
+  
+S04 (Foothills Community Garden) — rain_mm: Exclude 2025-03-29 00:00 to 2025-04-02 04:20 UTC (0.0 mm during widespread peer rain with mean T > 2 °C, matching the clogged funnel) and 2025-04-02 16:10 to 16:30 UTC (33.4 mm in 30 minutes while RH < 75%, matching funnel cleaning).
+
+  
+S05 (Eastside Rec Centre) — rh_pct (2025-03-07 12:00 to 2025-03-11 00:00 UTC): Exclude 505 intervals stuck at 99–105% across sunny days; readings after 2025-03-11 00:00 recovered.
+
+  
+S07 (Riverbend Farm) — wind_kmh (2025-03-26 18:00 to 2025-04-11 23:50 UTC): Wind ratio vs. peers (>= 5 km/h) dropped 0.968 -> 0.244 (0.25×) after fitting an uncalibrated different-brand anemometer. Exclude post-swap wind until its calibration is known.
+
+  
+S08 (Plains Grange Hall) — all channels: Leave 2025-03-16 14:00 to 2025-03-18 01:30 UTC excluded/missing (214 missing intervals matching the March 17 SIM outage), and exclude the 144 identical duplicate rows for 2025-04-05 00:00 to 23:50 UTC appended at the end of S08.csv.
+
+  
+
+  
+Keep with caveat (keep):
+  
+  
+
+  
+S04 (Foothills Community Garden) — temp_c (2025-03-20 00:00 to 2025-04-11 23:50 UTC): Keep in the dataset, but treat sunny daytime (GHI > 500 W/m²) temperatures cautiously. Daytime residuals shifted warm (+0.67 -> +2.84 °C vs. peers) while nighttime residuals stayed consistent (+0.83 -> +0.66 °C), plausibly related to the March 15 white repainting of the fence and shield post. Do not exclude whole days/nights.
+
+  
+
+  
+3. First Checks for Next Week's One-Hour Visit at S03 (Valley Library)
+
+  
+Inspect temperature probe wiring and terminals: Check the sensor cable, connector, and logger terminals for loose contacts, corrosion, or moisture consistent with -40.0 °C / 85 °C error spikes and multi-day freezes.
+
+  
+Verify live readings inside the radiation shield: Compare the probe's reading against a reference thermometer inside the passive shield and check whether values update normally rather than repeating.
+
+  
+Replace the probe/cable if unstable: Swap in a spare temperature sensor if any discrepancy or loose connection is found, and confirm clean updates across at least two 10-minute logging intervals before leaving.
+
+  
+4. Short Caveats & Immediate Next Steps
+
+  
+Pending data actions: Apply the +6 hour timestamp shift on S06 (2025-03-24 10:10–2025-04-11 17:50 logger time) and verify S05's street address before updating stations.csv.
+
+  
+Volunteer / remote follow-ups (no technician visit required immediately):
+  
+  
+
+  
+S07: Have the local volunteer read the model/brand off the new anemometer or spares box so we can determine whether a calibration multiplier can recover post-March 26 wind speeds.
+
+  
+S06: Ask the fire-station contact to set the logger clock back to UTC (and verify GPS time sync) so future uploads are aligned.
+
+  
+S02 & S04: Schedule a barometer calibration check at S02 and a shield/paint-glare check at S04 after S03 and S07 are addressed.
