@@ -1,0 +1,16 @@
+station_id,channel,start_utc,end_utc,issue,action,note
+S02,pressure_hpa,2025-03-21 17:20,2025-04-11 23:50,pressure_step_offset,exclude,Step jump of +6.6 hPa vs peers (24h residual -0.51 -> +6.05 hPa); uncalibrated offset
+S03,temp_c,2025-03-05 14:20,2025-03-05 14:20,temp_spike_sentinel,exclude,"Isolated spike -40.0 C (neighbors -3.5, -3.1 C)"
+S03,temp_c,2025-03-12 03:40,2025-03-12 03:40,out_of_range,exclude,"temp_c outside [-50, 55] C; observed 85 (1 interval)"
+S03,temp_c,2025-03-18 06:00,2025-03-21 14:00,flatline_sensor,exclude,temp_c stuck at 6.5 for 481 consecutive intervals
+S03,temp_c,2025-04-02 22:10,2025-04-02 22:10,temp_spike_sentinel,exclude,"Isolated spike -40.0 C (neighbors 8.6, 8.6 C)"
+S03,temp_c,2025-04-08 09:50,2025-04-08 09:50,out_of_range,exclude,"temp_c outside [-50, 55] C; observed 85 (1 interval)"
+S04,temp_c,2025-03-20 00:00,2025-04-11 23:50,temp_daytime_drift,keep,Sunny daytime (GHI>500) readings show a possible warm bias after 2025-03-20 (+0.67 -> +2.84 C) while nighttime stayed consistent (+0.83 -> +0.66 C); treat sunny daytime readings cautiously
+S04,rain_mm,2025-03-29 00:00,2025-04-02 04:20,rain_clog_suspected,exclude,0.0 mm from 2025-03-29 00:00 to 2025-04-02 04:20 while peers recorded widespread rain (mean T > 2 C)
+S04,rain_mm,2025-04-02 16:10,2025-04-02 16:30,rain_dry_spike,exclude,33.4 mm across 3 intervals while RH < 75% (likely spurious/cleaning tips)
+S05,rh_pct,2025-03-07 12:00,2025-03-11 00:00,rh_stuck_saturated,exclude,"rh_pct saturated/out-of-range (99-105%, 505 intervals)"
+S05,metadata,N/A,N/A,metadata_coord_mismatch,correct,"Update stations.csv coordinates to GPS median (39.75395, -104.89569) after confirming site address (differs by 20454 m from stations.csv (39.57, -104.8957))"
+S06,timestamp_utc,2025-03-24 16:10,2025-04-11 23:50,clock_offset_vs_gps,correct,"Shift affected logger timestamps forward by 6 hours (logger - GPS_UTC ~-21600s across shifted CSV rows, logger 2025-03-24 10:10 to 2025-04-11 17:50)"
+S07,wind_kmh,2025-03-26 18:00,2025-04-11 23:50,wind_scale_shift,exclude,Wind ratio vs peers (>=5 km/h) shifted 0.968 -> 0.244 (0.25x); replacement calibration unknown
+S08,all,2025-03-16 14:00,2025-03-18 01:30,missing_intervals,exclude,214 missing 10-min intervals
+S08,all,2025-04-05 00:00,2025-04-05 23:50,duplicate_timestamps_identical,correct,"144 deduplicate identical rows, retaining one row per timestamp"
