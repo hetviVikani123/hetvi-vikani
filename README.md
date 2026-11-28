@@ -2,7 +2,7 @@ Full name: Vikani Hetvi Sanjaybhai
 
 Email: vikanihetvi@gmail.com
 
-Video:  
+Video:  https://drive.google.com/file/d/1gTJm78cC0HTGSZ_eWdagsDGlj0HLNAuW/view?usp=sharing
 
 Run: python checker.py "E:\Hetvi-Vikani"
 
